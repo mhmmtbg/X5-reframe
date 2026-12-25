@@ -1,0 +1,3 @@
+flat 720p düz: 16.5 sn, 0.24× gerçek zaman
+flat 720p renk+keskinlik+gren: 29.3 sn, 0.14× gerçek zaman
+360 → 720p: 36.1 sn, 0.08× gerçek zaman

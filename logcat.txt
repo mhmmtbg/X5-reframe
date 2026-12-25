@@ -1,0 +1,424 @@
+--------- beginning of main
+12-25 22:00:49.020  4710  4866 I ExportTest: sequence export error=null frames=60 audio=93
+12-25 22:01:18.482  4710  4866 I ExportTest: 360 export error=null tagged=true frames=30
+12-25 22:01:18.514  4710  4866 I ExportTest: 360 out tracks=2
+12-25 22:01:46.915  4710  4866 I ExportTest: mix export error=null frames=60 audio=93
+12-25 22:01:47.279  4710  4866 I ExportTest: t=1.0 horizon error=1.65 deg
+12-25 22:01:47.281  4710  4866 I ExportTest: t=4.0 horizon error=1.69 deg
+12-25 22:01:47.289  4710  4866 I ExportTest: t=8.0 horizon error=3.11 deg
+12-25 22:01:47.301  4710  4866 I ExportTest: t=12.0 horizon error=2.89 deg
+12-25 22:01:47.307  4710  4866 I ExportTest: t=16.0 horizon error=0.14 deg
+12-25 22:02:05.300  4710  4866 I ExportTest: quad export error=null frames=30
+12-25 22:02:14.684  4710  4866 I ExportTest: auto scan samples=17 withFaces=17 faces=[Face(yaw=-41.711653406617735, pitch=4.662212828269333, size=0.24791667), Face(yaw=39.667622914973144, pitch=-8.04978745728729, size=0.25416666), Face(yaw=-40.5003123132391, pitch=3.565038280502886, size=0.27083334), Face(yaw=39.667622914973144, pitch=-7.834966209630896, size=0.25833333), Face(yaw=-33.44197438622988, pitch=0.3561069894172848, size=0.2375)]
+12-25 22:02:14.685  4710  4866 I ExportTest: auto smart keys=9 first=ViewParams(yaw=19.020168529211105, pitch=-3.0954462984711353, roll=0.0, fov=80.0, projection=RECTILINEAR)
+12-25 22:02:14.686  4710  4866 I ExportTest: auto highlights=[1000000..2000000, 3000000..4000000]
+12-25 22:02:19.865  4710  4866 I ExportTest: auto track keys=7 last=ViewParams(yaw=164.82947096687894, pitch=21.356016585852437, roll=0.0, fov=80.0, projection=RECTILINEAR)
+12-25 22:02:20.515  4710  4866 I ExportTest: lrv 1664x832 seek pts=1968633
+12-25 22:02:23.127  4710  4866 I ExportTest: overlay bright pixels=4856
+12-25 22:02:23.152  4710  4866 I ExportTest: clip: Insta360 X5 2880x2880 dur=19219200 fps=30.0 audio=2
+12-25 22:03:02.881  4710  4866 I ExportTest: export error=null uri=content://media/external_primary/video/media/1000000025 seconds=39.729 videoSamples=90 audioSamples=141
+12-25 22:03:02.901  4710  4866 I ExportTest: out track 0: {track-id=1, level=4096, mime=video/avc, frame-count=90, profile=65536, language=```, color-standard=1, display-width=1280, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], color-transfer=3, durationUs=2999966, display-height=720, width=1280, color-range=2, max-input-size=194095, frame-rate=30, height=720, csd-0=java.nio.HeapByteBuffer[pos=0 lim=22 cap=22]}
+12-25 22:03:02.901  4710  4866 I ExportTest: out track 1: {max-bitrate=192000, sample-rate=48000, track-id=2, durationUs=3008000, mime=audio/mp4a-latm, profile=2, channel-count=2, bitrate=192000, language=```, aac-profile=2, max-input-size=689, csd-0=java.nio.HeapByteBuffer[pos=0 lim=5 cap=5]}
+12-25 22:03:02.902  4710  4866 I ExportTest: hasVideo=true hasAudio=true
+12-25 22:03:07.089  4710  4866 I FeatureTour: — Açılış
+12-25 22:03:07.274  4710  7788 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:03:07.327  4710  7788 I X5Player: ilk kare: 0
+12-25 22:03:07.340  4710  4866 I FeatureTour: ✓ düzenleyici açıldı
+12-25 22:03:09.841  4710  4866 I FeatureTour: ✓ klip süresi ~8 sn  [8000000]
+12-25 22:03:09.842  4710  4866 I FeatureTour: ✓ ses izi var
+12-25 22:03:09.842  4710  4866 I FeatureTour:   parçalar: 1, toplam 8.0 sn, seçili 0: FLAT
+12-25 22:03:11.513  4710  4866 I FeatureTour: — Oynat ve duraklat
+12-25 22:03:12.497  4710  7788 I X5Player: ilk çizim 1080x832 çerçeve 0,113 1080x607 orta=99,156,80,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:03:13.353  4710  7788 I X5Player: oynat pts=0 hız=1.0 ters=false
+12-25 22:03:13.765  4710  7788 I X5Player: oynatma pts=233333 saat=411789 hız=1.0 atlanan=6
+12-25 22:03:16.385  4710  4866 I FeatureTour: ✓ oynatma ilerledi (1×)  [konum 2366666]
+12-25 22:03:16.418  4710  4866 I FeatureTour: ✓ duraklat düğmesi
+12-25 22:03:16.419  4710  4866 I FeatureTour:   parçalar: 1, toplam 8.0 sn, seçili 0: FLAT
+12-25 22:03:16.614  4710  4866 I FeatureTour: — Hız 2×
+12-25 22:03:18.997  4710  4866 I FeatureTour: ✓ parça hızı 2×  [2.0]
+12-25 22:03:19.790  4710  7788 I X5Player: oynat pts=0 hız=2.0 ters=false
+12-25 22:03:19.803  4710  7788 I X5Player: oynatma pts=33333 saat=25092 hız=2.0 atlanan=0
+12-25 22:03:22.205  4710  4866 I FeatureTour: ✓ önizleme 2× hızlı  [1,5 sn'de konum 3700000]
+12-25 22:03:22.725  4710  4866 I FeatureTour:   parçalar: 1, toplam 8.0 sn, seçili 0: FLAT
+12-25 22:03:22.847  4710  4866 I FeatureTour: — Hız eğrisi ve ters
+12-25 22:03:23.404  4710  4866 I FeatureTour: ✓ eğri Kahraman  [HERO]
+12-25 22:03:23.972  4710  4866 I FeatureTour: ✓ eğri Özel  [CUSTOM]
+12-25 22:03:25.141  4710  4866 I FeatureTour: ✓ ters açık
+12-25 22:03:25.632  4710  4866 I FeatureTour: ✓ ters kapalı
+12-25 22:03:26.455  4710  4866 I FeatureTour:   parçalar: 1, toplam 8.0 sn, seçili 0: FLAT
+12-25 22:03:26.572  4710  4866 I FeatureTour: — Kes
+12-25 22:03:28.933  4710  4866 I FeatureTour: ✓ başlangıç 1 sn  [1000000]
+12-25 22:03:30.122  4710  4866 I FeatureTour: ✓ bitiş kısaldı  [7000000]
+12-25 22:03:30.606  4710  4866 I FeatureTour: ✓ kesme sıfırlandı
+12-25 22:03:31.397  4710  4866 I FeatureTour:   parçalar: 1, toplam 8.0 sn, seçili 0: FLAT
+12-25 22:03:31.503  4710  4866 I FeatureTour: — Böl
+12-25 22:03:32.492  4710  8032 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:03:32.543  4710  8032 I X5Player: ilk kare: 0
+12-25 22:03:36.214  4710  8032 I X5Player: ilk çizim 1080x832 çerçeve 0,113 1080x607 orta=99,156,80,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:03:36.284  4710  8032 I X5Player: yüzey bağlama 3741 ms (oluşturma 39 ms)
+12-25 22:03:36.290  4710  4866 I FeatureTour: ✓ parça bölündü  [1 → 2]
+12-25 22:03:36.290  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:03:36.592  4710  8032 I X5Player: arama 1500000 → 1500000, 307 ms
+12-25 22:03:36.653  4710  4866 I FeatureTour: — Geçiş
+12-25 22:03:39.921  4710  4866 I FeatureTour: ✓ geçiş Çapraz  [DISSOLVE]
+12-25 22:03:39.922  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:03:40.044  4710  4866 I FeatureTour: — Anahtar kare
+12-25 22:03:41.304  4710  4866 I FeatureTour: ✓ anahtar kare eklendi  [0 → 1]
+12-25 22:03:43.499  4710  4866 I FeatureTour: ✓ anahtar kareler temizlendi  [0]
+12-25 22:03:44.299  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:03:44.421  4710  4866 I FeatureTour: — Görünüm
+12-25 22:03:46.509  4710  4866 I FeatureTour: ✓ oran 9:16  [PORTRAIT]
+12-25 22:03:47.003  4710  4866 I FeatureTour: ✓ yerleşim Doldur  [FILL]
+12-25 22:03:47.504  4710  4866 I FeatureTour: ✓ yerleşim Bulanık  [BLUR]
+12-25 22:03:48.341  4710  4866 I FeatureTour: ✓ yatay ayna
+12-25 22:03:49.174  4710  4866 I FeatureTour: ✓ kırpma 1:1  [CropRect(l=0.21875, t=0.0, r=0.78125, b=1.0)]
+12-25 22:03:49.927  4710  4866 I FeatureTour: ✓ döndürme  [roll 90.0]
+12-25 22:03:50.667  4710  4866 I FeatureTour: ✓ yeşil ekran açık
+12-25 22:03:52.426  4710  4866 I FeatureTour: ✓ kişi ayırma açık  [BLUR]
+12-25 22:03:56.190  4710  4866 I FeatureTour: ✓ kişi ayırma kapalı  [null]
+12-25 22:03:59.264  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:03:59.402  4710  4866 I FeatureTour: — Renk
+12-25 22:04:03.235  4710  4866 I FeatureTour: ✓ filtre Canlı  [VIVID]
+12-25 22:04:09.523  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:09.644  4710  4866 I FeatureTour: — Metin
+12-25 22:04:13.274  4710  4866 I FeatureTour: ✓ metin katmanı eklendi  [[Merhaba]]
+12-25 22:04:13.990  4710  4866 I FeatureTour: ✓ yazı tipi  [SERIF]
+12-25 22:04:14.546  4710  4866 I FeatureTour: ✓ giriş animasyonu  [POP]
+12-25 22:04:14.547  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:14.677  4710  4866 I FeatureTour: — Şablon ve çıkartma
+12-25 22:04:15.694  4710  4866 I FeatureTour: ✓ şablon katmanı  [2]
+12-25 22:04:17.325  4710  4866 I FeatureTour: ✓ çıkartma eklendi
+12-25 22:04:19.055  4710  4866 I FeatureTour: ✓ altyazı seçenekleri
+12-25 22:04:20.374  4710  4866 I FeatureTour:   parçalar: 2, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:20.489  4710  4866 I FeatureTour: — Ses
+12-25 22:04:22.133  4710  4866 I FeatureTour: ✓ gürültü azaltma
+12-25 22:04:22.621  4710  4866 I FeatureTour: ✓ parça ses yükselmesi  [500000]
+12-25 22:04:22.887  4710  4866 I FeatureTour: ✓ müzik vuruşları  [14]
+12-25 22:04:24.194  4710  4866 I FeatureTour: ✓ müziği kıs
+12-25 22:04:24.400  4710  8243 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:04:24.498  4710  8243 I X5Player: ilk kare: 0
+12-25 22:04:26.975  4710  8243 I X5Player: ilk çizim 1080x261 çerçeve 308,0 464x261 orta=97,155,83,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.21875, t=0.0, r=0.78125, b=1.0), flipH=true, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:04:27.031  4710  4866 I FeatureTour: ✓ ritme göre böl  [2 → 5]
+12-25 22:04:27.063  4710  8243 I X5Player: yüzey bağlama 2564 ms (oluşturma 35 ms)
+12-25 22:04:27.848  4710  4866 I FeatureTour:   parçalar: 5, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:27.959  4710  4866 I FeatureTour: — Sabitleme
+12-25 22:04:34.687  4710  4866 I FeatureTour: ✓ hareket analizi
+12-25 22:04:35.488  4710  4866 I FeatureTour: ✓ sabitleme açık  [SMOOTH]
+12-25 22:04:36.282  4710  4866 I FeatureTour:   parçalar: 5, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:36.404  4710  4866 I FeatureTour: — Akıllı kadraj
+12-25 22:04:42.230  4710  4866 I FeatureTour: ✓ akıllı kadraj bitti
+12-25 22:04:42.231  4710  4866 I FeatureTour: ✓ kadraj anahtar kareleri  [2]
+12-25 22:04:43.173  4710  4866 I FeatureTour: ✓ geri al  [LANDSCAPE]
+12-25 22:04:44.111  4710  4866 I FeatureTour: ✓ yinele  [PORTRAIT]
+12-25 22:04:44.545  4710  4866 I FeatureTour:   parçalar: 5, toplam 8.0 sn, seçili 1: FLAT
+12-25 22:04:44.663  4710  4866 I FeatureTour: — Sessizlikleri kes
+12-25 22:04:44.876  4710  8337 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:04:44.934  4710  8337 I X5Player: ilk kare: 0
+12-25 22:04:47.385  4710  8337 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=56,105,151,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.21875, t=0.0, r=0.78125, b=1.0), flipH=true, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[-0.047380197793245316, 0.0037031902465969324, 0.009454086422920227, 1.1068127155303955]
+12-25 22:04:47.501  4710  8337 I X5Player: yüzey bağlama 2567 ms (oluşturma 43 ms)
+12-25 22:04:49.153  4710  4866 I FeatureTour: ✓ sessizlik çıkarıldı  [8000000 → 6650000]
+12-25 22:04:49.943  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:04:50.057  4710  4866 I FeatureTour: — Tam ekran
+12-25 22:04:51.363  4710  4866 I FeatureTour: ✓ tam ekranda araçlar gizli
+12-25 22:04:52.481  4710  4866 I FeatureTour: ✓ araçlar geri geldi
+12-25 22:04:52.481  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:04:52.680  4710  4866 I FeatureTour: — Dışa aktar MP4
+12-25 22:05:36.298  4710  4866 I FeatureTour: ✓ MP4 dışa aktarım bitti  [Done(uri=content://media/external_primary/video/media/1000000050, videoSec=6.65, tookSec=41.08)]
+12-25 22:05:36.310  4710  4866 I FeatureTour: ✓ MP4 dosyası geçerli  [süre 6033277]
+12-25 22:05:36.310  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:05:36.425  4710  4866 I FeatureTour: — Dışa aktar GIF
+12-25 22:05:59.929  4710  4866 I FeatureTour: ✓ GIF oluştu  [Done(uri=content://media/external_primary/images/media/1000000053, videoSec=6.65, tookSec=21.444)]
+12-25 22:05:59.930  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:06:00.074  4710  4866 I FeatureTour: — Dışa aktar ses
+12-25 22:06:02.830  4710  4866 I FeatureTour: ✓ M4A oluştu  [Done(uri=content://media/external_primary/audio/media/1000000056, videoSec=6.65, tookSec=0.675)]
+12-25 22:06:03.632  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:06:03.742  4710  4866 I FeatureTour: — Anlık görüntü
+12-25 22:06:07.771  4710  4866 I FeatureTour: ✓ anlık görüntü kaydedildi  [Anlık görüntü kaydedildi · 640×360 · Resimler/X5Reframe]
+12-25 22:06:07.771  4710  4866 I FeatureTour:   parçalar: 5, toplam 6.7 sn, seçili 1: FLAT
+12-25 22:06:07.885  4710  4866 I FeatureTour: — Kare dondur
+12-25 22:06:12.948  4710  8774 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 1280x720
+12-25 22:06:12.948  4710  8774 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:06:12.948  4710  8774 I X5Player: ilk kare: 0
+12-25 22:06:12.972  4710  4866 I FeatureTour: ✓ kare dondurma parça ekledi  [5 → 7]
+12-25 22:06:12.972  4710  4866 I FeatureTour: ✓ dondurulmuş kare 2 sn
+12-25 22:06:12.972  4710  4866 I FeatureTour:   parçalar: 7, toplam 8.7 sn, seçili 2: IMAGE
+12-25 22:06:15.813  4710  8774 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=204,50,76,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FILL, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:06:15.830  4710  8774 I X5Player: yüzey bağlama 2881 ms (oluşturma 1 ms)
+12-25 22:06:16.794  4710  4866 I FeatureTour: — Ana sayfa
+12-25 22:06:19.321  4710  4866 I FeatureTour: ✓ son projeler / devam kartı
+12-25 22:06:19.516  4710  4866 I FeatureTour: — Proje menüsü
+12-25 22:06:20.571  4710  4866 I FeatureTour: ✓ proje çoğaltıldı
+12-25 22:06:20.718  4710  4866 I FeatureTour: — Projeyi aç
+12-25 22:06:21.473  4710  8863 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:06:21.641  4710  8863 I X5Player: ilk kare: 0
+12-25 22:06:21.947  4710  4866 I FeatureTour: ✓ proje düzenleyicide açıldı
+12-25 22:06:24.944  4710  8863 I X5Player: ilk çizim 1080x832 çerçeve 0,113 1080x607 orta=99,156,80,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:06:25.033  4710  8863 I X5Player: yüzey bağlama 3191 ms (oluşturma 7 ms)
+12-25 22:06:26.874  4710  4866 I FeatureTour: — Albüm
+12-25 22:06:27.379  4710  4866 I FeatureTour: ✓ albüm açıldı
+12-25 22:06:27.485  4710  4866 I FeatureTour: — Ayarlar
+12-25 22:06:27.991  4710  4866 I FeatureTour: ✓ ayarlar açıldı
+12-25 22:06:28.393  4710  4866 I FeatureTour: ✓ önbellek satırı
+12-25 22:06:30.978  4710  4866 I FeatureTour: — Kamera ekranı
+12-25 22:06:34.131  4710  4866 I FeatureTour: — 360 açılış
+12-25 22:06:34.132  4710  4866 I FeatureTour: ✓ 360 düzenleyici açıldı
+12-25 22:06:34.216  4710  8984 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:06:34.342  4710  8984 I X5Player: ilk kare: 0
+12-25 22:06:37.133  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:38.238  4710  4866 I FeatureTour: — 360 görünüm
+12-25 22:06:38.596  4710  8984 I X5Player: ilk çizim 1080x832 çerçeve 0,113 1080x607 orta=150,198,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:06:38.676  4710  8984 I X5Player: yüzey bağlama 399 ms (oluşturma 10 ms)
+12-25 22:06:40.938  4710  4866 I FeatureTour: ✓ küçük gezegen  [ViewParams(yaw=0.0, pitch=-90.0, roll=0.0, fov=250.0, projection=WIDE)]
+12-25 22:06:42.211  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:42.477  4710  4866 I FeatureTour: — 360 çoklu açı
+12-25 22:06:44.074  4710  4866 I FeatureTour: ✓ yan yana düzen  [SIDE]
+12-25 22:06:45.347  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:45.613  4710  4866 I FeatureTour: — 360 sabitleme
+12-25 22:06:47.166  4710  4866 I FeatureTour: ✓ yön kilidi  [LOCK]
+12-25 22:06:48.443  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:48.702  4710  4866 I FeatureTour: — 360 Derin takip
+12-25 22:06:51.805  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:51.965  4710  4866 I FeatureTour: — 360 Dikiş
+12-25 22:06:55.042  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:55.305  4710  4866 I FeatureTour: — 360 Yapay zekâ
+12-25 22:06:58.407  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:06:58.741  4710  4866 I FeatureTour: — 360 Renk
+12-25 22:07:01.825  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:07:02.086  4710  4866 I FeatureTour: — 360 oynat
+12-25 22:07:02.859  4710  8984 I X5Player: oynat pts=0 hız=1.0 ters=false
+12-25 22:07:02.875  4710  8984 I X5Player: oynatma pts=33366 saat=15597 hız=1.0 atlanan=0
+12-25 22:07:05.919  4710  4866 I FeatureTour: ✓ 360 oynatma ilerledi  [2635966]
+12-25 22:07:05.920  4710  4866 I FeatureTour:   parçalar: 1, toplam 19.2 sn, seçili 0: INSV360
+12-25 22:07:06.756  4710  4866 I FeatureTour: SONUÇ: 0 sorun
+12-25 22:07:12.987  4710  9145 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:07:32.873  4710  4866 I FlatMediaTest: out track 0: {track-id=1, level=4096, mime=video/avc, frame-count=105, profile=65536, language=```, color-standard=4, display-width=640, csd-1=java.nio.HeapByteBuffer[pos=0 lim=10 cap=10], color-transfer=3, durationUs=3499966, display-height=360, width=640, color-range=2, max-input-size=118573, frame-rate=30, height=360, csd-0=java.nio.HeapByteBuffer[pos=0 lim=22 cap=22]}
+12-25 22:07:32.873  4710  4866 I FlatMediaTest: out track 1: {max-bitrate=192000, sample-rate=48000, track-id=2, durationUs=3498666, mime=audio/mp4a-latm, profile=2, channel-count=2, bitrate=192000, language=```, aac-profile=2, max-input-size=661, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2 cap=2]}
+12-25 22:07:32.873  4710  4866 I FlatMediaTest: mixed export dur=3499966 expected=3500000 frames=105 audio=164
+12-25 22:07:33.005  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:07:35.070  4710  4866 I FlatMediaTest: chroma bg=ff000000 fg=ffdc2828
+12-25 22:07:35.511  4710  9493 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:07:35.592  4710  9493 I X5Player: ilk kare: 0
+12-25 22:07:38.378  4710  9493 I X5Player: ilk çizim 320x240 çerçeve 0,30 320x180 orta=129,128,129,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:07:38.492  4710  9493 I X5Player: yüzey bağlama 2900 ms (oluşturma 35 ms)
+12-25 22:07:38.728  4710  9493 I X5Player: oynat pts=0 hız=2.0 ters=false
+12-25 22:07:38.768  4710  9493 I X5Player: oynatma pts=33333 saat=80304 hız=2.0 atlanan=0
+12-25 22:07:39.910  4710  9493 I X5Player: oynatma pts=2400000 saat=2365680 hız=2.0 atlanan=0
+12-25 22:07:40.528  4710  4866 I FlatMediaTest: hız 2.0 ters=false: 0 -> 3033333 (3033333 µs, duvar 1500196 µs) hata=''
+12-25 22:07:40.785  4710  9501 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:07:40.840  4710  9501 I X5Player: ilk kare: 0
+12-25 22:07:43.762  4710  9501 I X5Player: ilk çizim 320x240 çerçeve 0,30 320x180 orta=129,128,129,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:07:43.846  4710  9501 I X5Player: yüzey bağlama 3006 ms (oluşturma 35 ms)
+12-25 22:07:44.049  4710  9501 I X5Player: oynat pts=0 hız=0.5 ters=false
+12-25 22:07:44.091  4710  9501 I X5Player: oynatma pts=33333 saat=21090 hız=0.5 atlanan=0
+12-25 22:07:45.849  4710  4866 I FlatMediaTest: hız 0.5 ters=false: 0 -> 766666 (766666 µs, duvar 1500241 µs) hata=''
+12-25 22:07:46.102  4710  9516 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:07:46.232  4710  9516 I X5Player: ilk kare: 0
+12-25 22:07:48.430  4710  9516 I X5Player: ilk çizim 320x240 çerçeve 0,30 320x180 orta=129,128,129,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:07:48.464  4710  9516 I X5Player: yüzey bağlama 2232 ms (oluşturma 31 ms)
+12-25 22:07:48.655  4710  9516 I X5Player: oynat pts=5000000 hız=1.0 ters=true
+12-25 22:07:50.456  4710  4866 I FlatMediaTest: hız 1.0 ters=true: 5000000 -> 3500000 (-1500000 µs, duvar 1500166 µs) hata=''
+12-25 22:07:50.656  4710  4866 I FlatMediaTest: hız önizleme: 2x 0->3033333  0.5x 0->766666  ters 5000000->3500000
+12-25 22:07:58.758  4710  4866 I FlatMediaTest: reverse first=156 last=24 dur=4133000 expected=4142024
+12-25 22:07:58.981  4710  4866 I FlatMediaTest: beats=40 gap=500000.0 first=0
+12-25 22:08:06.952  4710  4866 I FlatMediaTest: dissolve dur=2400000 mid=ff731884
+12-25 22:08:07.098  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:09.333  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:11.764  4710  4866 I FlatMediaTest: lut ffff23ff
+12-25 22:08:11.881  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:14.084  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:16.431  4710  4866 I FlatMediaTest: clip kind=FLAT 320x240 rot=90 dur=2000000 fps=30.0
+12-25 22:08:18.734  4710  4866 I FlatMediaTest: rot: tl=ff818081 tr=ffff0101 br=ff818081
+12-25 22:08:33.834  4710  4866 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:35.902  4710  4866 I FlatMediaTest: photo tl=ff00dc00 br=ff1e1ec8
+12-25 22:08:36.030  4710 10205 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 400x300
+12-25 22:08:36.030  4710 10205 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:08:36.030  4710 10205 I X5Player: ilk kare: 0
+12-25 22:08:38.081  4710 10205 I X5Player: ilk çizim 320x240 çerçeve 0,30 320x180 orta=30,30,200,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:08:38.083  4710 10205 I X5Player: yüzey bağlama 2052 ms (oluşturma 1 ms)
+12-25 22:08:38.891  4710  4866 I FlatMediaTest: oynatıcı fotoğraf orta=ff1e1ec8 hata=''
+12-25 22:08:43.095  4710  4866 I FlatMediaTest: voice rms before=0.0 during=5646.304574701197
+12-25 22:08:46.804  4710  4866 I FlatMediaTest: gif 27804 B 240x180 AnimatedImageDrawable
+12-25 22:08:46.940  4710  4866 I FlatMediaTest: audio-only {max-bitrate=192000, sample-rate=48000, track-id=1, durationUs=1984000, mime=audio/mp4a-latm, profile=2, channel-count=2, bitrate=192000, language=```, aac-profile=2, max-input-size=532, csd-0=java.nio.HeapByteBuffer[pos=0 lim=2 cap=2]}
+12-25 22:08:50.279  4710  4866 I FlatMediaTest: shake frames=60 hits=59
+12-25 22:08:50.744  4710 10622 I X5Player: kaynak açıldı: FlatFrameSource FLAT
+12-25 22:08:50.856  4710 10622 I X5Player: ilk kare: 0
+12-25 22:08:53.008  4710 10622 I X5Player: ilk çizim 320x247 çerçeve 0,34 320x180 orta=129,128,129,255 tuval=false renk=false glHata=0 kaynak=FlatFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:08:53.057  4710 10622 I X5Player: yüzey bağlama 2201 ms (oluşturma 33 ms)
+12-25 22:08:55.997  4710  4866 I OscClientTest: 6666 doğrudan: 4
+12-25 22:08:56.112  4710  4866 I OscClientTest: dizin: dizin [VID_20260926_141617_00_142.insv, LRV_20260926_141617_01_142.lrv, IMG_20260926_150000_00_143.insp, VID_20260712_085744_00_031.insv, LRV_20260712_085744_01_031.lrv, IMG_20260712_090000_00_032.insp]
+12-25 22:09:14.334  4710  4866 I PerfTest: flat 720p düz: 16.5 sn, 0.24× gerçek zaman
+12-25 22:09:43.624  4710  4866 I PerfTest: flat 720p renk+keskinlik+gren: 29.3 sn, 0.14× gerçek zaman
+12-25 22:10:19.738  4710  4866 I PerfTest: 360 → 720p: 36.1 sn, 0.08× gerçek zaman
+12-25 22:10:19.832  4710 11290 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:10:19.938  4710 11290 I X5Player: ilk kare: 0
+12-25 22:10:22.571  4710 11290 I X5Player: ilk çizim 960x540 çerçeve 0,0 960x540 orta=144,136,131,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=180.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:10:22.652  4710 11290 I X5Player: yüzey bağlama 2714 ms (oluşturma 38 ms)
+12-25 22:10:22.653  4710 11290 I X5Player: oynat pts=0 hız=1.0 ters=false
+12-25 22:10:22.706  4710 11290 I X5Player: oynatma pts=33366 saat=52952 hız=1.0 atlanan=0
+12-25 22:10:25.536  4710 11290 I X5Player: oynatma pts=2902900 saat=2882929 hız=1.0 atlanan=0
+12-25 22:10:27.653  4710  4866 I PlaybackTest: lrv playback: 23.5 fps · p95 103 ms · en uzun 171 ms · atlanan 34 images=115 errors=
+12-25 22:10:30.061  4710 11356 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:10:30.061  4710 11356 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:10:30.061  4710 11356 I X5Player: ilk kare: 0
+12-25 22:10:32.237  4710 11356 I X5Player: ilk çizim 1080x885 çerçeve 0,140 1080x607 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:10:32.241  4710 11356 I X5Player: yüzey bağlama 2180 ms (oluşturma 1 ms)
+12-25 22:10:37.007  4710  4866 I ScreenshotTest: ui_phone_none 1080x1920 varyans=2374
+12-25 22:10:37.572  4710 11422 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:10:37.573  4710 11422 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:10:37.573  4710 11422 I X5Player: ilk kare: 0
+12-25 22:10:39.919  4710 11422 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:10:39.934  4710 11422 I X5Player: yüzey bağlama 2360 ms (oluşturma 1 ms)
+12-25 22:10:44.566  4710  4866 I ScreenshotTest: ui_phone_color 1080x1920 varyans=2421
+12-25 22:10:45.212  4710 11442 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:10:45.212  4710 11442 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:10:45.212  4710 11442 I X5Player: ilk kare: 0
+12-25 22:10:47.500  4710 11442 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:10:47.505  4710 11442 I X5Player: yüzey bağlama 2292 ms (oluşturma 0 ms)
+12-25 22:10:52.193  4710  4866 I ScreenshotTest: ui_phone_speed 1080x1920 varyans=2218
+12-25 22:10:52.839  4710 11463 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:10:52.839  4710 11463 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:10:52.839  4710 11463 I X5Player: ilk kare: 0
+12-25 22:10:55.186  4710 11463 I X5Player: ilk çizim 1080x786 çerçeve 140,169 799x449 orta=40,70,110,255 tuval=true renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:10:55.192  4710 11463 I X5Player: yüzey bağlama 2352 ms (oluşturma 9 ms)
+12-25 22:10:59.810  4710  4866 I ScreenshotTest: ui_phone_smart 1080x1920 varyans=1772
+12-25 22:11:00.498  4710 11483 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:11:00.498  4710 11483 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:11:00.498  4710 11483 I X5Player: ilk kare: 0
+12-25 22:11:02.771  4710 11483 I X5Player: ilk çizim 1080x519 çerçeve 78,0 922x519 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:11:02.775  4710 11483 I X5Player: yüzey bağlama 2276 ms (oluşturma 1 ms)
+12-25 22:11:07.418  4710  4866 I ScreenshotTest: ui_phone_layer 1080x1920 varyans=2147
+12-25 22:11:08.075  4710 11503 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:11:08.076  4710 11503 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:11:08.076  4710 11503 I X5Player: ilk kare: 0
+12-25 22:11:10.568  4710 11503 I X5Player: ilk çizim 1080x519 çerçeve 78,0 922x519 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:11:10.576  4710 11503 I X5Player: yüzey bağlama 2499 ms (oluşturma 1 ms)
+12-25 22:11:15.045  4710  4866 I ScreenshotTest: ui_phone_audio 1080x1920 varyans=2047
+12-25 22:11:15.494  4710 11517 I ImageFrameSource: gl=true geldi=true alındı=true 5 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:11:15.494  4710 11517 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:11:15.494  4710 11517 I X5Player: ilk kare: 0
+12-25 22:11:17.949  4710 11517 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:11:17.979  4710 11517 I X5Player: yüzey bağlama 2485 ms (oluşturma 2 ms)
+12-25 22:11:25.331  4710  4866 I ScreenshotTest: ui_phone_frame 1080x1920 varyans=2453
+12-25 22:11:25.980  4710 11546 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:11:25.980  4710 11546 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:11:25.981  4710 11546 I X5Player: ilk kare: 0
+12-25 22:11:28.082  4710 11546 I X5Player: ilk çizim 1080x885 çerçeve 0,140 1080x607 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:11:28.087  4710 11546 I X5Player: yüzey bağlama 2106 ms (oluşturma 1 ms)
+12-25 22:11:32.940  4710  4866 I ScreenshotTest: ui_phone_export 1080x1920 varyans=1089
+12-25 22:11:36.022  4710  4866 I ScreenshotTest: ui_phone_home 1080x1920 varyans=2424
+12-25 22:11:39.042  4710  4866 I ScreenshotTest: ui_phone_settings 1080x1920 varyans=1858
+12-25 22:11:41.975  4710  4866 I ScreenshotTest: ui_phone_camera 1080x1920 varyans=1783
+12-25 22:11:42.566  4710 11620 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:11:42.674  4710 11620 I X5Player: ilk kare: 0
+12-25 22:11:45.411  4710 11620 I X5Player: ilk çizim 836x1440 çerçeve 0,302 836x836 orta=164,210,253,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=250.0, projection=WIDE) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:11:45.473  4710 11620 I X5Player: yüzey bağlama 2799 ms (oluşturma 55 ms)
+12-25 22:11:50.781  4710  4866 I ScreenshotTest: ui_phone_viewer360 1080x1920 varyans=5167
+12-25 22:11:51.436  4710 11644 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:11:51.551  4710 11644 I X5Player: ilk kare: 0
+12-25 22:11:54.339  4710 11644 I X5Player: ilk çizim 1080x786 çerçeve 0,90 1080x607 orta=150,198,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:11:54.388  4710 11644 I X5Player: yüzey bağlama 2836 ms (oluşturma 41 ms)
+12-25 22:11:59.691  4710  4866 I ScreenshotTest: ui_phone_editor360 1080x1920 varyans=3519
+12-25 22:12:01.881  4710 11728 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:12:01.881  4710 11728 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:12:01.881  4710 11728 I X5Player: ilk kare: 0
+12-25 22:12:04.061  4710 11728 I X5Player: ilk çizim 1440x532 çerçeve 247,0 945x532 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:12:04.065  4710 11728 I X5Player: yüzey bağlama 2183 ms (oluşturma 0 ms)
+12-25 22:12:08.844  4710  4866 I ScreenshotTest: ui_landscape_none 1920x1080 varyans=2120
+12-25 22:12:09.397  4710 11756 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:12:09.397  4710 11756 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:12:09.397  4710 11756 I X5Player: ilk kare: 0
+12-25 22:12:11.585  4710 11756 I X5Player: ilk çizim 875x615 çerçeve 0,62 875x492 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:12:11.589  4710 11756 I X5Player: yüzey bağlama 2191 ms (oluşturma 0 ms)
+12-25 22:12:16.268  4710  4866 I ScreenshotTest: ui_landscape_color 1920x1080 varyans=2192
+12-25 22:12:16.832  4710 11779 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:12:16.832  4710 11779 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:12:16.832  4710 11779 I X5Player: ilk kare: 0
+12-25 22:12:18.951  4710 11779 I X5Player: ilk çizim 875x615 çerçeve 113,126 647x364 orta=40,70,110,255 tuval=true renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:12:18.957  4710 11779 I X5Player: yüzey bağlama 2124 ms (oluşturma 1 ms)
+12-25 22:12:23.766  4710  4866 I ScreenshotTest: ui_landscape_frame 1920x1080 varyans=2253
+12-25 22:12:26.762  4710  4866 I ScreenshotTest: ui_landscape_home 1920x1080 varyans=2151
+12-25 22:12:29.762  4710  4866 I ScreenshotTest: ui_landscape_settings 1920x1080 varyans=2007
+12-25 22:12:32.696  4710  4866 I ScreenshotTest: ui_landscape_camera 1920x1080 varyans=1227
+12-25 22:12:33.196  4710 11900 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:12:33.302  4710 11900 I X5Player: ilk kare: 0
+12-25 22:12:37.007  4710 11900 I X5Player: ilk çizim 1440x762 çerçeve 42,0 1354x762 orta=143,191,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:12:37.120  4710 11900 I X5Player: yüzey bağlama 3817 ms (oluşturma 52 ms)
+12-25 22:12:41.562  4710  4866 I ScreenshotTest: ui_landscape_viewer360 1920x1080 varyans=3154
+12-25 22:12:42.130  4710 11940 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:12:42.234  4710 11940 I X5Player: ilk kare: 0
+12-25 22:12:44.993  4710 11940 I X5Player: ilk çizim 875x615 çerçeve 0,62 875x492 orta=142,191,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:12:45.028  4710 11940 I X5Player: yüzey bağlama 2793 ms (oluşturma 51 ms)
+12-25 22:12:50.301  4710  4866 I ScreenshotTest: ui_landscape_editor360 1920x1080 varyans=2915
+12-25 22:12:52.657  4710 12012 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:12:52.657  4710 12012 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:12:52.657  4710 12012 I X5Player: ilk kare: 0
+12-25 22:12:55.226  4710 12012 I X5Player: ilk çizim 1440x830 çerçeve 0,10 1440x810 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:12:55.233  4710 12012 I X5Player: yüzey bağlama 2576 ms (oluşturma 1 ms)
+12-25 22:12:59.652  4710  4866 I ScreenshotTest: ui_tablet_none 1920x1600 varyans=4341
+12-25 22:13:00.293  4710 12040 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:13:00.293  4710 12040 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:13:00.293  4710 12040 I X5Player: ilk kare: 0
+12-25 22:13:02.541  4710 12040 I X5Player: ilk çizim 1110x996 çerçeve 0,187 1110x624 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:13:02.547  4710 12040 I X5Player: yüzey bağlama 2253 ms (oluşturma 1 ms)
+12-25 22:13:07.296  4710  4866 I ScreenshotTest: ui_tablet_color 1920x1600 varyans=4698
+12-25 22:13:07.887  4710 12059 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:13:07.888  4710 12059 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:13:07.888  4710 12059 I X5Player: ilk kare: 0
+12-25 22:13:10.839  4710 12059 I X5Player: ilk çizim 1110x996 çerçeve 0,187 1110x624 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:13:10.845  4710 12059 I X5Player: yüzey bağlama 2956 ms (oluşturma 1 ms)
+12-25 22:13:18.339  4710  4866 I ScreenshotTest: ui_tablet_frame 1920x1600 varyans=4625
+12-25 22:13:21.489  4710  4866 I ScreenshotTest: ui_tablet_home 1920x1600 varyans=4746
+12-25 22:13:24.653  4710  4866 I ScreenshotTest: ui_tablet_settings 1920x1600 varyans=5021
+12-25 22:13:27.736  4710  4866 I ScreenshotTest: ui_tablet_camera 1920x1600 varyans=4492
+12-25 22:13:28.362  4710 12143 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:13:28.568  4710 12143 I X5Player: ilk kare: 0
+12-25 22:13:32.377  4710 12143 I X5Player: ilk çizim 1440x1074 çerçeve 0,132 1440x810 orta=144,192,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:13:32.482  4710 12143 I X5Player: yüzey bağlama 3913 ms (oluşturma 50 ms)
+12-25 22:13:36.889  4710  4866 I ScreenshotTest: ui_tablet_viewer360 1920x1600 varyans=4931
+12-25 22:13:37.571  4710 12169 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:13:37.678  4710 12169 I X5Player: ilk kare: 0
+12-25 22:13:40.452  4710 12169 I X5Player: ilk çizim 1110x956 çerçeve 0,167 1110x624 orta=141,190,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:13:40.496  4710 12169 I X5Player: yüzey bağlama 2818 ms (oluşturma 3 ms)
+12-25 22:13:45.831  4710  4866 I ScreenshotTest: ui_tablet_editor360 1920x1600 varyans=5387
+12-25 22:13:48.969  4710  4866 I ScreenshotTest: ui_dark_home 320x640 varyans=3237
+12-25 22:13:51.302  4710  4866 I ScreenshotTest: ui_dark_album 320x640 varyans=2375
+12-25 22:13:53.641  4710  4866 I ScreenshotTest: ui_dark_settings 320x640 varyans=1991
+12-25 22:13:56.432  4710  4866 I ScreenshotTest: ui_dark_camera 320x640 varyans=2089
+12-25 22:13:56.826  4710 12298 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:13:56.929  4710 12298 I X5Player: ilk kare: 0
+12-25 22:13:59.757  4710 12298 I X5Player: ilk çizim 320x616 çerçeve 0,218 320x180 orta=139,188,251,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:13:59.842  4710 12298 I X5Player: yüzey bağlama 2912 ms (oluşturma 51 ms)
+12-25 22:14:02.819  4710  4866 I ScreenshotTest: ui_viewer 320x640 varyans=4424
+12-25 22:14:03.169  4710 12322 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:14:03.273  4710 12322 I X5Player: ilk kare: 0
+12-25 22:14:06.860  4710 12322 I X5Player: ilk çizim 320x227 çerçeve 0,24 320x180 orta=139,188,251,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:14:06.908  4710 12322 I X5Player: yüzey bağlama 3635 ms (oluşturma 50 ms)
+12-25 22:14:09.189  4710  4866 I ScreenshotTest: ui_dark_editor 320x640 varyans=3321
+12-25 22:14:11.565  4710  4866 I ScreenshotTest: ui_light_home 320x640 varyans=6083
+12-25 22:14:13.806  4710  4866 I ScreenshotTest: ui_light_album 320x640 varyans=2282
+12-25 22:14:16.172  4710  4866 I ScreenshotTest: ui_light_settings 320x640 varyans=1682
+12-25 22:14:18.967  4710  4866 I ScreenshotTest: ui_light_camera 320x640 varyans=2387
+12-25 22:14:19.383  4710 12413 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:14:19.485  4710 12413 I X5Player: ilk kare: 0
+12-25 22:14:22.307  4710 12413 I X5Player: ilk çizim 320x227 çerçeve 0,24 320x180 orta=139,188,251,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:14:22.348  4710 12413 I X5Player: yüzey bağlama 2862 ms (oluşturma 52 ms)
+12-25 22:14:25.372  4710  4866 I ScreenshotTest: ui_light_editor 320x640 varyans=8532
+12-25 22:15:04.599  4710  4866 I StitchTest: t=3800 ms bölge=790 maliyet 0.923 -> 0.600
+12-25 22:15:04.599  4710  4866 I StitchTest: delta=-1.0,-0.3,-0.3,-0.8,-1.4,-1.7,-1.3,-0.5,0.1,0.3,0.4,1.0,1.4,1.7,1.7,2.6,3.3,4.3,4.0,2.8,1.2,0.4,0.1,-0.1,-0.1,-0.2,-0.6,-0.3,0.8,2.5,4.3,5.0,4.6,3.2,2.3,2.3,2.8,2.9,2.6,2.5,1.7,0.6,-0.8,-1.5,-1.9,-2.1,-2.1,-1.6
+12-25 22:15:04.599  4710  4866 I StitchTest: gain=0.98,0.98,0.99,0.98,0.99,0.99,1.00,1.01,1.01,1.01,1.02,1.02,1.01,1.01,1.02,1.03,1.04,1.03,1.03,1.03,1.03,1.02,1.01,1.00,1.00,0.99,0.99,0.99,0.99,1.00,1.00,0.99,0.99,0.99,0.99,1.00,1.00,1.00,0.99,0.98,0.97,0.96,0.96,0.95,0.96,0.97,0.97,0.97
+12-25 22:15:04.599  4710  4866 I StitchTest: t=9600 ms bölge=746 maliyet 0.960 -> 0.649
+12-25 22:15:04.599  4710  4866 I StitchTest: delta=-2.0,-1.9,-1.7,-1.3,-0.5,0.2,0.7,0.5,0.0,-1.0,-1.1,-0.7,0.3,1.1,1.4,1.2,0.5,-0.3,-0.8,-0.8,0.2,1.3,1.2,0.9,0.8,0.3,-0.0,-0.5,-0.3,0.2,0.8,1.2,1.1,0.8,0.6,0.9,1.2,1.3,0.5,-0.8,-1.6,-1.3,0.2,1.6,1.4,-0.3,-1.6,-2.1
+12-25 22:15:04.599  4710  4866 I StitchTest: gain=1.08,1.07,1.06,1.06,1.07,1.08,1.09,1.08,1.09,1.09,1.09,1.10,1.10,1.11,1.12,1.12,1.11,1.11,1.10,1.09,1.10,1.09,1.08,1.06,1.06,1.06,1.05,1.05,1.05,1.06,1.06,1.07,1.07,1.08,1.08,1.10,1.11,1.12,1.13,1.14,1.13,1.12,1.11,1.11,1.09,1.09,1.09,1.08
+12-25 22:15:08.466  4710 12565 I ImageFrameSource: gl=true geldi=true alındı=true 0 ms matris=1.00,0.00,0.00,0.00,0.00,-1.00,0.00,0.00,0.00,0.00,1.00,0.00,0.00,1.00,0.00,1.00 960x540
+12-25 22:15:08.466  4710 12565 I X5Player: kaynak açıldı: ImageFrameSource IMAGE
+12-25 22:15:08.466  4710 12565 I X5Player: ilk kare: 0
+12-25 22:15:11.308  4710 12565 I X5Player: ilk çizim 1440x490 çerçeve 284,0 871x490 orta=40,70,110,255 tuval=false renk=false glHata=0 kaynak=ImageFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=null
+12-25 22:15:11.313  4710 12565 I X5Player: yüzey bağlama 2847 ms (oluşturma 6 ms)
+12-25 22:15:11.474  4710 12565 I X5Player: oynat pts=0 hız=1.0 ters=false
+12-25 22:15:11.475  4710 12565 I X5Player: oynatma pts=33333 saat=928 hız=1.0 atlanan=0
+12-25 22:15:23.948  4710 12565 I X5Player: oynat pts=2066646 hız=1.0 ters=false
+12-25 22:15:23.948  4710 12565 I X5Player: oynatma pts=2099979 saat=2066689 hız=1.0 atlanan=0
+12-25 22:15:42.262  4710 12783 I X5Player: kaynak açıldı: SideBySideFrameSource INSV360
+12-25 22:15:42.404  4710 12783 I X5Player: ilk kare: 0
+12-25 22:15:45.722  4710 12783 I X5Player: ilk çizim 1440x774 çerçeve 32,0 1376x774 orta=144,192,242,255 tuval=false renk=false glHata=0 kaynak=SideBySideFrameSource görünüm=ViewParams(yaw=0.0, pitch=0.0, roll=0.0, fov=90.0, projection=RECTILINEAR) bakış=FlatLook(fit=FIT, crop=CropRect(l=0.0, t=0.0, r=1.0, b=1.0), flipH=false, flipV=false, chroma=ChromaKey(on=false, color=-16731840, similarity=0.3, smooth=0.08, spill=0.6), chromaBg=BLACK, person=null) temel=[0.9643174976801205, -0.25119846525754785, -0.08361276649054979, 0.2636087307273668, 0.8817504187417129, 0.39118619113297015, -0.024539778977352555, -0.39926874420754066, 0.9165054659666118]
+12-25 22:15:45.775  4710 12783 I X5Player: yüzey bağlama 3366 ms (oluşturma 1 ms)
