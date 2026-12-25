@@ -2,10 +2,10 @@ name: Emülatör testi
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
     paths:
       - "app/**"
-      - "tools/ci_emulator_test.sh"
+      - "tools/*.sh"
       - ".github/workflows/test.yml"
   workflow_dispatch:
 
@@ -19,7 +19,7 @@ env:
 jobs:
   emulator:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
 
@@ -47,10 +47,10 @@ jobs:
           ls -la media
 
       - name: Test APK'larını derle
-        run: gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+        run: gradle :app:assembleDebug :app:assembleDebugAndroidTest :app:assembleRelease --no-daemon
 
       - name: Emülatörde çalıştır
-        timeout-minutes: 55
+        timeout-minutes: 62
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -75,14 +75,61 @@ jobs:
           fi
           echo "commit=${GITHUB_SHA}" > out/STATUS.txt
           grep -E "BUILD (SUCCESSFUL|FAILED)|tests completed|FAILED" out/test.log >> out/STATUS.txt || true
+          cat out/release_smoke.txt >> out/STATUS.txt || true
 
       - name: Sonucu ci-test dalına yaz
         if: always()
         run: |
+          BRANCH=ci-test; [ "$GITHUB_REF_NAME" = main ] || BRANCH=ci-test-$GITHUB_REF_NAME
           mkdir -p out && cd out
-          git init -q -b ci-test
+          git init -q -b $BRANCH
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -qm "test ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ci-test
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" $BRANCH
+
+  # Gerçek Android TV sistem görüntüsünde kumandayla kullanım
+  tv:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+      - name: Test APK'larını derle
+        run: gradle :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon
+      - name: Android TV emülatöründe çalıştır
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          arch: x86
+          target: android-tv
+          profile: tv_1080p
+          ram-size: 3072M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          disable-animations: true
+          script: bash tools/ci_tv_test.sh
+      - name: Sonucu ci-tv dalına yaz
+        if: always()
+        run: |
+          BRANCH=ci-tv; [ "$GITHUB_REF_NAME" = main ] || BRANCH=ci-tv-$GITHUB_REF_NAME
+          mkdir -p out && cd out
+          grep -E "BUILD (SUCCESSFUL|FAILED)|FAILED" test.log > STATUS.txt || true
+          git init -q -b $BRANCH
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "tv ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" $BRANCH

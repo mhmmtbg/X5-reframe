@@ -391,7 +391,7 @@ class EditorController(val clip: ClipInfo, val fileName: String, initial: EditSt
         setLive(v)
         recording = true
         recBuf += Keyframe(t, v)
-        say(if (recordGyro) "Kayıt: telefonu çevirerek bak" else "Kayıt: parmağınla bak")
+        say(if (recordGyro) "Kayıt: cihazı çevirerek bak" else "Kayıt: parmağınla bak")
     }
 
     /** Oynatıcının her karesinde çağrılır. */

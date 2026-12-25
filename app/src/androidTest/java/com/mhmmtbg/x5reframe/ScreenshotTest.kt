@@ -73,9 +73,9 @@ class ScreenshotTest {
         p.color = android.graphics.Color.rgb(30, 120, 70); cv.drawRect(0f, 380f, 960f, 540f, p)
         img.outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
         fun sh(cmd: String) = inst.uiAutomation.executeShellCommand(cmd).use { android.os.ParcelFileDescriptor.AutoCloseInputStream(it).readBytes() }
-        // Telefon (1080×2340) ve tablet (2560×1600, yatay) ekran boyutlarında
+        // Telefon (1080×2340), yatay telefon ve tablet (2560×1600) ekran boyutlarında
         try {
-            for ((dev, size, dpi) in listOf(Triple("phone", "1080x2340", 420), Triple("tablet", "2560x1600", 320))) {
+            for ((dev, size, dpi) in listOf(Triple("phone", "1080x2340", 420), Triple("landscape", "2340x1080", 420), Triple("tablet", "2560x1600", 320))) {
                 sh("wm size $size"); sh("wm density $dpi")
                 Thread.sleep(1500)
                 val tools = if (dev == "phone") listOf("NONE", "COLOR", "SPEED", "SMART", "LAYER", "AUDIO", "FRAME", "EXPORT") else listOf("NONE", "COLOR", "FRAME")
@@ -86,6 +86,17 @@ class ScreenshotTest {
                         Thread.sleep(7000)
                         shot("ui_${dev}_" + tool.lowercase())
                     }
+                }
+                for ((tab, name) in listOf(0 to "home", 2 to "settings")) {
+                    ctx.getSharedPreferences("prefs", android.content.Context.MODE_PRIVATE).edit().putInt(MainActivity.KEY_TAB, tab).commit()
+                    ActivityScenario.launch(MainActivity::class.java).use { Thread.sleep(2500); shot("ui_${dev}_$name") }
+                }
+                ActivityScenario.launch(com.mhmmtbg.x5reframe.camera.CameraActivity::class.java).use { Thread.sleep(2500); shot("ui_${dev}_camera") }
+                val clip = File("/data/local/tmp/clip.insv"); val lrv = File("/data/local/tmp/clip.lrv")
+                if (clip.exists()) {
+                    val base = Intent(ctx, EditorActivity::class.java).setData(Uri.fromFile(clip)).putExtra(EditorActivity.EXTRA_LRV, Uri.fromFile(lrv).toString())
+                    ActivityScenario.launch<EditorActivity>(Intent(base).putExtra(EditorActivity.EXTRA_VIEWER, true)).use { Thread.sleep(8000); shot("ui_${dev}_viewer360") }
+                    ActivityScenario.launch<EditorActivity>(Intent(base).putExtra(EditorActivity.EXTRA_TOOL, "FRAME")).use { Thread.sleep(8000); shot("ui_${dev}_editor360") }
                 }
             }
         } finally {

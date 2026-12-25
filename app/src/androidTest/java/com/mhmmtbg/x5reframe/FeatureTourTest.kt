@@ -565,7 +565,7 @@ class FeatureTourTest {
             }
             step("Proje menüsü") {
                 val n = nodes("tour", false).fetchSemanticsNodes().size
-                tap("⋮")
+                tapDesc("Proje menüsü")
                 tap("Çoğalt")
                 check("proje çoğaltıldı", waitFor(5000, "çoğalt") { nodes("tour", true).fetchSemanticsNodes().size > n })
             }

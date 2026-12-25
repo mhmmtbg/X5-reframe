@@ -21,7 +21,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,6 +41,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mhmmtbg.x5reframe.project.Transition
+import com.mhmmtbg.x5reframe.ui.kit.TextButton
+import com.mhmmtbg.x5reframe.ui.kit.initialFocus
 import com.mhmmtbg.x5reframe.ui.theme.Palette
 
 /**
@@ -65,7 +66,7 @@ fun TransitionPicker(current: Transition, onDismiss: () -> Unit, onPick: (Transi
                         row.forEach { tr ->
                             val on = tr == sel
                             Column(
-                                Modifier.width(84.dp).clip(RoundedCornerShape(8.dp)).clickable { sel = tr },
+                                Modifier.width(84.dp).initialFocus(enabled = tr == current).clip(RoundedCornerShape(8.dp)).clickable { sel = tr },
                                 horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 Canvas(

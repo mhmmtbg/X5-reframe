@@ -282,7 +282,7 @@ class Exporter(
                 if (++frameNo % 30 == 0) {
                     val wasHot = hot
                     hot = power.currentThermalStatus >= android.os.PowerManager.THERMAL_STATUS_SEVERE
-                    if (hot && !wasHot) listener.onNote("Telefon ısındı; dışa aktarım yavaşlatıldı")
+                    if (hot && !wasHot) listener.onNote("Cihaz ısındı; dışa aktarım yavaşlatıldı")
                 }
                 if (hot) Thread.sleep(25)
                 if (gifEnc != null) {
@@ -583,7 +583,7 @@ class Exporter(
             ci.isEncoder && ci.supportedTypes.any { it.equals(mime, true) } &&
                 runCatching { ci.getCapabilitiesForType(mime).videoCapabilities.isSizeSupported(w, h) }.getOrDefault(false)
         }
-        if (!ok) throw IllegalStateException("Bu telefonun kodlayıcısı ${w}x$h ${if (output.hevc) "H.265" else "H.264"} desteklemiyor")
+        if (!ok) throw IllegalStateException("Bu cihazın kodlayıcısı ${w}x$h ${if (output.hevc) "H.265" else "H.264"} desteklemiyor")
     }
 
     private fun drain(endOfStream: Boolean) {

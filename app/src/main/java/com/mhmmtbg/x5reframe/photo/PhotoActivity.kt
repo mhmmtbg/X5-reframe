@@ -50,7 +50,17 @@ import com.mhmmtbg.x5reframe.model.ColorGrade
 import com.mhmmtbg.x5reframe.model.Projection
 import com.mhmmtbg.x5reframe.model.ViewParams
 import com.mhmmtbg.x5reframe.ui.Glyphs
+import com.mhmmtbg.x5reframe.ui.kit.Radius
+import com.mhmmtbg.x5reframe.ui.kit.accel
+import com.mhmmtbg.x5reframe.ui.kit.arrow
+import com.mhmmtbg.x5reframe.ui.kit.initialFocus
+import com.mhmmtbg.x5reframe.ui.kit.isOk
+import com.mhmmtbg.x5reframe.ui.kit.zoomDir
 import com.mhmmtbg.x5reframe.ui.theme.Palette
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import com.mhmmtbg.x5reframe.ui.theme.X5Theme
 import kotlin.math.max
 
@@ -120,6 +130,7 @@ class PhotoActivity : AppCompatActivity() {
 
     private fun createSurface(ctx: android.content.Context): SurfaceView {
         val sv = SurfaceView(ctx)
+        sv.isFocusable = false
         sv.holder.addCallback(object : SurfaceHolder.Callback {
             override fun surfaceCreated(holder: SurfaceHolder) {}
             override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) {
@@ -205,7 +216,28 @@ class PhotoActivity : AppCompatActivity() {
     private fun Screen() {
         com.mhmmtbg.x5reframe.ui.theme.BlackSystemBars()
         Box(Modifier.fillMaxSize().background(Color.Black)) {
-            AndroidView(factory = ::createSurface, modifier = Modifier.fillMaxSize())
+            // Kumanda / klavye: Tamam ile bakış kipine girilir, yön tuşları çevirir, kanal ya da +/− yakınlaştırır
+            val src = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+            val focused by src.collectIsFocusedAsState()
+            var grab by androidx.compose.runtime.remember { mutableStateOf(false) }
+            androidx.activity.compose.BackHandler(enabled = grab) { grab = false }
+            Box(Modifier.fillMaxSize().onKeyEvent { e ->
+                val down = e.type == androidx.compose.ui.input.key.KeyEventType.KeyDown
+                val arrow = e.arrow(); val zoom = e.zoomDir()
+                when {
+                    e.isOk -> { if (down && e.nativeKeyEvent.repeatCount == 0) grab = !grab; true }
+                    zoom != 0 -> { if (down) { view = view.copy(fov = view.fov * Math.pow(0.97, zoom * e.accel())).clamped(); draw() }; true }
+                    grab && arrow != null -> {
+                        if (down) { val k = view.fov * 0.015 * e.accel(); view = view.copy(yaw = view.yaw + arrow.first * k, pitch = view.pitch + arrow.second * k).clamped(); draw() }
+                        true
+                    }
+                    else -> false
+                }
+            }.focusable(interactionSource = src)) {
+                AndroidView(factory = ::createSurface, modifier = Modifier.fillMaxSize())
+                if (focused) Text(if (grab) "Yön tuşları: bak · Tamam: bitir" else "Tamam: etrafa bak", color = Color.White, style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.align(Alignment.Center).background(Color(0xE61C1E22), Radius.control).padding(horizontal = 14.dp, vertical = 8.dp))
+            }
             Row(Modifier.fillMaxWidth().background(Color(0x66000000)).statusBarsPadding().height(52.dp).padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp).clip(CircleShape).clickable { finish() }, contentAlignment = Alignment.Center) {
@@ -214,7 +246,7 @@ class PhotoActivity : AppCompatActivity() {
                 Text(intent.data?.lastPathSegment?.substringAfterLast('/') ?: "Fotoğraf", Modifier.weight(1f), color = Color.White,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleSmall)
                 Text(if (saving) "Kaydediliyor…" else "Kaydet", color = Palette.OnAccent, style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(10.dp)).background(Palette.Accent)
+                    modifier = Modifier.padding(end = 8.dp).initialFocus(ready).clip(RoundedCornerShape(10.dp)).background(Palette.Accent)
                         .clickable(enabled = ready && !saving) { save() }.padding(horizontal = 16.dp, vertical = 8.dp))
             }
             error?.let { Text("Açılamadı: $it", color = Palette.Error, modifier = Modifier.align(Alignment.Center).padding(24.dp)) }
@@ -236,9 +268,9 @@ class PhotoActivity : AppCompatActivity() {
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items.forEach { item ->
                 val on = selected(item)
-                Text(label(item), color = if (on) Palette.OnAccent else Color.White, style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(if (on) Palette.Accent else Color(0x33FFFFFF))
-                        .clickable { onClick(item) }.padding(horizontal = 14.dp, vertical = 7.dp))
+                Text(label(item), color = if (on) Color.Black else Color.White, style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.clip(Radius.control).background(if (on) Color.White else Color(0x33FFFFFF))
+                        .clickable { onClick(item) }.padding(horizontal = 14.dp, vertical = 10.dp))
             }
         }
     }

@@ -526,7 +526,8 @@ class TimelineView @JvmOverloads constructor(context: Context, attrs: AttributeS
     // ---- Erişilebilirlik: ekran okuyucu konumu okur, kaydırma eylemleriyle 1 sn ileri / geri ----
     init {
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
-        isFocusable = true
+        // Odak ve tuşlar sarmalayan TimelinePad'de
+        isFocusable = false
     }
 
     private fun spoken(us: Long) = "%d dakika %d saniye".format(us / 60_000_000, (us / 1_000_000) % 60)

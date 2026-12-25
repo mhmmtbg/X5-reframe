@@ -2,7 +2,7 @@ name: APK derle
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -34,7 +34,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: x5-reframe-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/release/app-arm*.apk
 
       # Sonucu (APK + log) "builds" dalına yazar: telefondan doğrudan indirilebilir,
       # ayrıca derleme hataları Actions API'sine erişmeden okunabilir.
@@ -43,19 +43,32 @@ jobs:
         run: |
           mkdir -p out
           cp build.log out/ 2>/dev/null || echo "log yok" > out/build.log
-          cp app/build/outputs/apk/release/*.apk out/x5-reframe.apk 2>/dev/null || true
+          BRANCH=builds; [ "$GITHUB_REF_NAME" = main ] || BRANCH=builds-$GITHUB_REF_NAME
+          R=app/build/outputs/apk/release
+          if [ "${{ steps.build.outcome }}" = success ]; then
+            cp $R/app-arm64-v8a-release.apk out/x5-reframe.apk
+            cp $R/app-armeabi-v7a-release.apk out/x5-reframe-tv.apk
+            CODE=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' app/build.gradle.kts)
+            NAME=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' app/build.gradle.kts)
+            echo "$CODE $NAME" > out/version.txt
+          elif git fetch -q --depth 1 origin $BRANCH; then
+            # Derleme başarısızsa yayındaki son sağlam APK'lar yerinde kalır
+            for f in x5-reframe.apk x5-reframe-tv.apk version.txt; do
+              git show FETCH_HEAD:$f > out/$f 2>/dev/null || rm -f out/$f
+            done
+          fi
           echo "commit=${GITHUB_SHA}" > out/STATUS.txt
           echo "result=${{ steps.build.outcome }}" >> out/STATUS.txt
           ls -la app/build/outputs/apk/release/ >> out/STATUS.txt 2>/dev/null || true
           # GitHub 100 MB'tan büyük dosyayı kabul etmez
-          if [ -f out/x5-reframe.apk ] && [ $(stat -c%s out/x5-reframe.apk) -gt 99000000 ]; then
-            echo "apk too large, not pushed" >> out/STATUS.txt; rm out/x5-reframe.apk
-          fi
+          for f in out/*.apk; do
+            if [ -f $f ] && [ $(stat -c%s $f) -gt 99000000 ]; then echo "$f too large, not pushed" >> out/STATUS.txt; rm $f; fi
+          done
           date -u >> out/STATUS.txt
           cd out
-          git init -q -b builds
+          git init -q -b $BRANCH
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
           git add -A
           git commit -qm "build ${GITHUB_SHA::7}: ${{ steps.build.outcome }}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" $BRANCH

@@ -9,6 +9,10 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.layout.widthIn
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -27,10 +31,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -46,18 +47,11 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectDragGestures
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -79,6 +73,20 @@ import com.mhmmtbg.x5reframe.model.Aspect
 import com.mhmmtbg.x5reframe.model.ViewParams
 import com.mhmmtbg.x5reframe.model.Quality
 import com.mhmmtbg.x5reframe.ui.EditorController.Companion.fmt
+import com.mhmmtbg.x5reframe.ui.kit.AdaptiveSheet
+import com.mhmmtbg.x5reframe.ui.kit.Button
+import com.mhmmtbg.x5reframe.ui.kit.FilledIconButton
+import com.mhmmtbg.x5reframe.ui.kit.IconButton
+import com.mhmmtbg.x5reframe.ui.kit.LocalDevice
+import com.mhmmtbg.x5reframe.ui.kit.OutlinedButton
+import com.mhmmtbg.x5reframe.ui.kit.PreviewPad
+import com.mhmmtbg.x5reframe.ui.kit.Radius
+import com.mhmmtbg.x5reframe.ui.kit.SegmentedTabs
+import com.mhmmtbg.x5reframe.ui.kit.Slider
+import com.mhmmtbg.x5reframe.ui.kit.SwitchMark
+import com.mhmmtbg.x5reframe.ui.kit.TextButton
+import com.mhmmtbg.x5reframe.ui.kit.TimelinePad
+import com.mhmmtbg.x5reframe.ui.kit.initialFocus
 import com.mhmmtbg.x5reframe.ui.theme.Palette
 import kotlinx.coroutines.delay
 
@@ -133,20 +141,19 @@ class EditorActions(
 
 /** Düzenleyici araç çubuğu (yatay kaydırılır). Paneli olmayanlar (Anlık görüntü) doğrudan çalışır. */
 private enum class Tool(val label: String) {
-    AI("Yapay zekâ"), SMART("Akıllı"), TRIM("Kes"), SPEED("Hız"), FRAME("Görünüm"), AUTO("Derin takip"), KEYFRAME("Anahtar kare"), COLOR("Renk"), MULTI("Çoklu açı"),
-    STAB("Sabitleme"), AUDIO("Ses"), LAYER("Metin"), SNAPSHOT("Anlık görüntü"), STITCH("Dikiş");
+    FRAME("Görünüm"), TRIM("Kes"), KEYFRAME("Anahtar kare"), SPEED("Hız"), COLOR("Renk"), LAYER("Metin"), AUDIO("Ses"), AUTO("Derin takip"), STAB("Sabitleme"),
+    SMART("Akıllı"), AI("Yapay zekâ"), MULTI("Çoklu açı"), STITCH("Dikiş"), SNAPSHOT("Anlık görüntü");
 
     val icon: androidx.compose.ui.graphics.vector.ImageVector get() = when (this) {
-        AI -> Glyphs.Chat; SMART -> Glyphs.Sparkle; TRIM -> Glyphs.Cut; SPEED -> Glyphs.Speed; FRAME -> Glyphs.Tune; AUTO -> Glyphs.Sparkle; KEYFRAME -> Glyphs.Keyframe; COLOR -> Glyphs.Palette
+        AI -> Glyphs.Chat; SMART -> Glyphs.Sparkle; TRIM -> Glyphs.Cut; SPEED -> Glyphs.Speed; FRAME -> Glyphs.Tune; AUTO -> Glyphs.Target; KEYFRAME -> Glyphs.Keyframe; COLOR -> Glyphs.Palette
         MULTI -> Glyphs.Album; STAB -> Glyphs.Horizon; AUDIO -> Glyphs.VolumeOn; LAYER -> Glyphs.Text
         SNAPSHOT -> Glyphs.Camera; STITCH -> Glyphs.Stitch
     }
 }
 
 /** Düz video / fotoğrafta yalnızca 360°'ye özgü olmayan araçlar. */
-private val FLAT_TOOLS = listOf(Tool.SMART, Tool.TRIM, Tool.SPEED, Tool.FRAME, Tool.STAB, Tool.KEYFRAME, Tool.COLOR, Tool.AUDIO, Tool.LAYER, Tool.SNAPSHOT)
+private val FLAT_TOOLS = listOf(Tool.TRIM, Tool.FRAME, Tool.SPEED, Tool.COLOR, Tool.LAYER, Tool.AUDIO, Tool.KEYFRAME, Tool.STAB, Tool.SMART, Tool.SNAPSHOT)
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EditorScreen(
     c: EditorController,
@@ -178,7 +185,7 @@ fun EditorScreen(
 
     // ---- Parçalar (telefon ve tablet düzeninde aynı) ----
     val preview: @Composable (Modifier) -> Unit = { mod ->
-        BoxWithConstraints(mod.fillMaxWidth().background(Color.Black), contentAlignment = Alignment.Center) {
+        PreviewPad(c, actions.playPause, mod.fillMaxWidth()) { BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
             val ratio = s.aspect.w.toFloat() / s.aspect.h
             val fr = FrameGeometry.frameRect(maxWidth.value, maxHeight.value, ratio, c.canvasMode)
             val w = fr[2].dp
@@ -200,11 +207,11 @@ fun EditorScreen(
             if (c.tracking) TrackLiveOverlay(c, Modifier.size(w, h))
             FeedbackPill(c, Modifier.align(Alignment.TopCenter).padding(top = 12.dp))
             ViewHud(c, Modifier.align(Alignment.BottomStart).padding(10.dp))
-        }
+        } }
     }
     val timeline: @Composable () -> Unit = {
         // Ortası sabit, kayan zaman çizelgesi
-        AndroidView(
+        TimelinePad({ c.positionUs }, c.clip.durationUs, actions.seek, actions.playPause) { AndroidView(
             factory = timelineFactory,
             modifier = Modifier.fillMaxWidth(),
             update = { t ->
@@ -225,15 +232,20 @@ fun EditorScreen(
                 t.setDark(Palette.dark)
                 if (!c.playing) t.positionUs = c.positionUs
             },
-        )
+        ) }
     }
-    val tools = if (c.clip.is360) Tool.values().toList() else FLAT_TOOLS
+    val tools = if (c.clip.is360) Tool.values().filter { it != Tool.SMART } else FLAT_TOOLS
     val selectTool: (Tool) -> Unit = { t ->
         if (t == Tool.SNAPSHOT) actions.snapshot()
         else tool = if (tool == t) null else t
     }
     val panel: @Composable (Tool, Modifier) -> Unit = { open, mod ->
-        Box(mod.fillMaxWidth().background(Palette.Surface).verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Column(mod.fillMaxWidth().background(Palette.Surface)) {
+          Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+              Text(open.label, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+              IconButton({ tool = null }, Modifier.size(40.dp).initialFocus(open)) { Icon(Glyphs.Close, "Paneli kapat", Modifier.size(20.dp), tint = Palette.Muted) }
+          }
+          Box(Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 14.dp)) {
             when (open) {
                 Tool.FRAME -> if (c.clip.is360) FramePanel(c) else FlatFramePanel(c)
                 Tool.TRIM -> TrimPanel(c)
@@ -250,16 +262,26 @@ fun EditorScreen(
                 Tool.AI -> AiPanel(c, actions)
                 Tool.SNAPSHOT -> {}
             }
+          }
         }
     }
-    val transport: @Composable () -> Unit = { Transport(c, actions, fullscreen) { fullscreen = !fullscreen } }
+    // Geri tuşu: önce açık panel, sonra tam ekran kapanır
+    BackHandler(enabled = fullscreen) { fullscreen = false }
+    BackHandler(enabled = tool != null) { tool = null }
+    // Kumandada panel kapanınca odak, açıldığı araca döner
+    var lastTool by remember { mutableStateOf<Tool?>(null) }
+    LaunchedEffect(tool) { tool?.let { lastTool = it } }
+    val tv = LocalDevice.current == Device.TV
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(Palette.Background)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Palette.Background).then(if (tv && !fullscreen) Modifier.padding(horizontal = 24.dp, vertical = 14.dp) else Modifier)) {
         val wide = maxWidth >= 600.dp && maxWidth > maxHeight
         val totalH = maxHeight
-        val sideW = (maxWidth * 0.36f).coerceIn(300.dp, 460.dp)
+        val short = maxHeight < 440.dp
+        val sideW = (maxWidth * 0.32f).coerceIn(300.dp, 440.dp)
+        val roomy = maxWidth >= 1100.dp
+        val open = tool?.takeIf { it != Tool.SNAPSHOT }
         Column(Modifier.fillMaxSize()) {
-            if (!fullscreen) TopBar(c, actions, onExport = { showExport = true })
+            if (!fullscreen) TopBar(c, actions, compact = short || tv, onExport = { showExport = true })
             val ex = c.exportUi
             if (ex is EditorController.ExportUi.Running) {
                 LinearProgressIndicator(
@@ -268,70 +290,68 @@ fun EditorScreen(
                     color = Palette.Accent, trackColor = Palette.SurfaceHigh,
                 )
             }
-            val open = tool?.takeIf { it != Tool.SNAPSHOT }
             if (wide) {
-                // Tablet / yatay: solda büyük önizleme, sağda araçlar; zaman çizelgesi altta
+                // Tablet / yatay telefon / TV: önizleme | açık panel | dikey araç şeridi; altta tek satır denetim ve çizelge
                 Row(Modifier.weight(1f).fillMaxWidth()) {
-                    Column(Modifier.weight(1f).fillMaxHeight()) {
-                        preview(Modifier.weight(1f))
-                        transport()
-                    }
+                    preview(Modifier.weight(1f).fillMaxHeight())
                     if (!fullscreen) {
-                        Box(Modifier.width(1.dp).fillMaxHeight().background(Palette.Outline))
-                        Column(Modifier.width(sideW).fillMaxHeight().background(Palette.Surface)) {
-                            ToolBar(open, tools, navPadding = false, onSelect = selectTool)
-                            if (open != null) panel(open, Modifier.weight(1f))
-                            else ToolGrid(tools, selectTool, Modifier.weight(1f))
-                        }
+                        if (open != null) panel(open, Modifier.width(sideW).fillMaxHeight())
+                        ToolRail(open, tools, lastTool, selectTool)
                     }
+                }
+                Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TimeLabel(c, Modifier.width(78.dp))
+                    PlayControls(c, actions)
+                    if (!fullscreen) {
+                        SequenceStrip(seq, Modifier.weight(1f))
+                        QuickBar(c, seq, compact = !roomy, modifier = Modifier) { tool = it }
+                    } else Spacer(Modifier.weight(1f))
+                    PreviewButtons(c, actions, fullscreen) { fullscreen = !fullscreen }
                 }
                 if (!fullscreen) {
-                    SequenceStrip(seq)
-                    timeline()
-                    QuickBar(c, seq) { tool = it }
-                    Spacer(Modifier.navigationBarsPadding())
+                    if (short && open !in TIMELINE_TOOLS) Slider(
+                        value = (c.positionUs.toFloat() / c.clip.durationUs.coerceAtLeast(1)).coerceIn(0f, 1f),
+                        onValueChange = { actions.seek((it * c.clip.durationUs).toLong()) }, modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp),
+                    ) else timeline()
                 }
+                Spacer(Modifier.navigationBarsPadding())
             } else {
                 preview(Modifier.weight(1f))
-                transport()
+                Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                    TimeLabel(c, Modifier.weight(1f).padding(start = 8.dp))
+                    PlayControls(c, actions)
+                    Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) { PreviewButtons(c, actions, fullscreen) { fullscreen = !fullscreen } }
+                }
                 if (!fullscreen) {
                     // Küçük ekranda bazı panellerde zaman çizelgesi gizlenir ki önizleme küçülmesin
                     val needsTimeline = open == null || open in TIMELINE_TOOLS || totalH >= 760.dp
-                    if (open == null) SequenceStrip(seq)
+                    if (open == null) SequenceStrip(seq, Modifier.fillMaxWidth())
                     if (needsTimeline) timeline()
-                    if (open == null) QuickBar(c, seq) { tool = it }
-                    else panel(open, Modifier.height((totalH * 0.3f).coerceIn(150.dp, 340.dp)))
-                    ToolBar(open, tools, onSelect = selectTool)
+                    if (open == null) QuickBar(c, seq, compact = false, modifier = Modifier.fillMaxWidth()) { tool = it }
+                    else panel(open, Modifier.height((totalH * 0.34f).coerceIn(180.dp, 380.dp)))
+                    ToolBar(open, tools, selectTool)
                 } else Spacer(Modifier.navigationBarsPadding())
             }
         }
     }
 
-    if (showExport) {
-        ModalBottomSheet(
-            onDismissRequest = { showExport = false },
-            sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-            containerColor = Palette.Surface,
-            tonalElevation = 0.dp,
-        ) {
-            ExportSheet(c, actions, seq)
-        }
-    }
+    if (showExport) AdaptiveSheet({ showExport = false }) { ExportSheet(c, actions, seq) }
 }
 
 @Composable
-private fun TopBar(c: EditorController, a: EditorActions, onExport: () -> Unit) {
+private fun TopBar(c: EditorController, a: EditorActions, compact: Boolean, onExport: () -> Unit) {
     Row(
-        Modifier.fillMaxWidth().height(56.dp).background(Palette.Surface).padding(horizontal = 4.dp),
+        Modifier.fillMaxWidth().height(if (compact) 48.dp else 56.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         IconButton(onClick = a.back) { Icon(Glyphs.Back, "Geri", tint = Palette.Text) }
-        Column(Modifier.weight(1f)) {
-            Text(c.fileName, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            Text(
+        // Klip adına dokununca kare zamanlaması göstergesi açılıp kapanır
+        Column(Modifier.weight(1f).pointerInput(Unit) { detectTapGestures { c.showStats = !c.showStats } }.padding(start = 2.dp)) {
+            Text(c.fileName, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (!compact) Text(
                 when {
                     c.clip.isImage -> "Fotoğraf · ${c.clip.displayWidth}×${c.clip.displayHeight}"
-                    !c.clip.is360 -> "Video · ${c.clip.displayWidth}×${c.clip.displayHeight} · ${"%.1f".format(c.clip.durationUs / 1e6)} sn" +
+                    !c.clip.is360 -> "${c.clip.displayWidth}×${c.clip.displayHeight} · ${"%.1f".format(c.clip.durationUs / 1e6)} sn" +
                         (if (c.clip.hdrTransfer != 0) " · HDR" else "") + (c.proxyNote?.let { " · $it" } ?: "")
                     else -> "${c.clip.cameraType} · ${"%.1f".format(c.clip.durationUs / 1e6)} sn" + if (c.clip.lrv != null) " · hızlı önizleme" else ""
                 },
@@ -347,9 +367,7 @@ private fun TopBar(c: EditorController, a: EditorActions, onExport: () -> Unit) 
         Button(
             onClick = onExport,
             colors = ButtonDefaults.buttonColors(containerColor = Palette.Accent, contentColor = Palette.OnAccent),
-            elevation = null,
-            shape = RoundedCornerShape(8.dp),
-            modifier = Modifier.padding(end = 8.dp),
+            modifier = Modifier.padding(start = 4.dp, end = 8.dp),
         ) { Text("Dışa aktar") }
     }
 }
@@ -359,34 +377,30 @@ internal fun FeedbackPill(c: EditorController, modifier: Modifier) {
     val fb = c.feedback
     var visible by remember { mutableStateOf(false) }
     LaunchedEffect(fb?.id) {
-        if (fb != null) { visible = true; delay(1600); visible = false }
+        if (fb != null) { visible = true; delay(if (fb.positive) 1600 else 2800); visible = false }
     }
     AnimatedVisibility(visible && fb != null, modifier, enter = fadeIn(), exit = fadeOut()) {
         val positive = fb?.positive ?: true
-        Row(
-            Modifier.background(Color(0xEE1C1E22), RoundedCornerShape(20.dp)).padding(horizontal = 14.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (positive) {
-                Icon(Glyphs.Check, null, tint = Color(0xFF8DAEFF), modifier = Modifier.size(16.dp))
-                Spacer(Modifier.width(6.dp))
-            }
-            Text(fb?.text ?: "", color = if (positive) Color.White else Color(0xFFFF8A8A), style = MaterialTheme.typography.bodyMedium)
-        }
+        Text(fb?.text ?: "", color = if (positive) Color.White else Color(0xFFFF8A8A), style = MaterialTheme.typography.labelLarge,
+            modifier = Modifier.background(Color(0xE61C1E22), Radius.control).padding(horizontal = 14.dp, vertical = 8.dp))
     }
 }
 
+/** Kadraj değerleri: yalnızca kaydedilmemiş bakış varken, kadraj değişirken ya da ölçüm göstergesi açıkken görünür. */
 @Composable
 private fun ViewHud(c: EditorController, modifier: Modifier) {
     val v = c.currentView
     val editing = c.liveView != null
+    var recent by remember { mutableStateOf(false) }
+    var first by remember { mutableStateOf(true) }
+    LaunchedEffect(v.fov, v.roll) { if (first) first = false else { recent = true; delay(1500); recent = false } }
+    if (!editing && !recent && !c.showStats || c.playing && !c.showStats) return
     Text(
         (c.statsText?.takeIf { c.showStats }?.let { "$it\n" } ?: "") +
-            (if (editing) "● kaydedilmedi  " else "") + if (c.clip.is360) "yön ${v.yaw.toInt()}°  eğim ${v.pitch.toInt()}°  açı ${v.fov.toInt()}°"
-                else "yakınlaştırma ${"%.2f".format(com.mhmmtbg.x5reframe.gl.ReframeProgram.flatZoom(v))}×" + if (v.roll != 0.0) "  döndürme ${v.roll.toInt()}°" else "",
-        modifier = modifier.clickable { c.showStats = !c.showStats }.background(Color(0x99000000), RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 4.dp),
-        color = if (editing) Color(0xFF8DAEFF) else Color.White,
-        style = MaterialTheme.typography.bodySmall,
+            (if (editing) "Kaydedilmedi · " else "") + if (c.clip.is360) "yön ${v.yaw.toInt()}°  eğim ${v.pitch.toInt()}°  açı ${v.fov.toInt()}°"
+                else "${"%.2f".format(com.mhmmtbg.x5reframe.gl.ReframeProgram.flatZoom(v))}×" + if (v.roll != 0.0) "  ${v.roll.toInt()}°" else "",
+        modifier = modifier.background(Color(0x99000000), Radius.small).padding(horizontal = 8.dp, vertical = 4.dp),
+        color = Color.White, style = MaterialTheme.typography.bodySmall,
     )
 }
 
@@ -394,126 +408,97 @@ private fun ViewHud(c: EditorController, modifier: Modifier) {
 private val TIMELINE_TOOLS = setOf(Tool.TRIM, Tool.KEYFRAME, Tool.LAYER, Tool.AUDIO, Tool.AUTO)
 
 @Composable
-private fun Transport(c: EditorController, a: EditorActions, fullscreen: Boolean, toggleFullscreen: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().background(Palette.Background).padding(horizontal = 6.dp, vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(Modifier.weight(1f).padding(start = 6.dp)) {
-            Text(fmt(c.positionUs), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelMedium, color = Palette.Text, maxLines = 1, softWrap = false)
-            Text(fmt(c.clip.durationUs), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall, color = Palette.Muted, maxLines = 1, softWrap = false)
-        }
-        IconButton(onClick = { c.previousKeyframeTime()?.let(a.seek) }, enabled = c.previousKeyframeTime() != null) {
+private fun TimeLabel(c: EditorController, modifier: Modifier) {
+    Column(modifier) {
+        Text(fmt(c.positionUs), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelMedium, color = Palette.Text, maxLines = 1, softWrap = false)
+        Text(fmt(c.clip.durationUs), fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.labelSmall, color = Palette.Muted, maxLines = 1, softWrap = false)
+    }
+}
+
+/** Oynat, kare kare ve (anahtar kare varsa) anahtar kareler arası gezinme. */
+@Composable
+private fun PlayControls(c: EditorController, a: EditorActions) {
+    val keys = c.activeKeyframes.isNotEmpty()
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (keys) IconButton(onClick = { c.previousKeyframeTime()?.let(a.seek) }) {
             Icon(Glyphs.PrevKey, "Önceki anahtar kare", tint = if (c.previousKeyframeTime() != null) Palette.Text else Palette.Disabled)
         }
         IconButton(onClick = { a.step(false) }) { Icon(Glyphs.FrameBack, "Bir kare geri", tint = Palette.Text) }
         FilledIconButton(
             onClick = a.playPause,
-            modifier = Modifier.size(44.dp),
+            modifier = Modifier.size(46.dp).initialFocus(),
             colors = IconButtonDefaults.filledIconButtonColors(containerColor = Palette.Text, contentColor = Palette.Background),
         ) { Icon(if (c.playing) Glyphs.Pause else Glyphs.Play, if (c.playing) "Duraklat" else "Oynat") }
         IconButton(onClick = { a.step(true) }) { Icon(Glyphs.FrameFwd, "Bir kare ileri", tint = Palette.Text) }
-        IconButton(onClick = { c.nextKeyframeTime()?.let(a.seek) }, enabled = c.nextKeyframeTime() != null) {
+        if (keys) IconButton(onClick = { c.nextKeyframeTime()?.let(a.seek) }) {
             Icon(Glyphs.NextKey, "Sonraki anahtar kare", tint = if (c.nextKeyframeTime() != null) Palette.Text else Palette.Disabled)
         }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) {
-            IconButton(onClick = { c.previewMuted = !c.previewMuted; a.setMuted(c.previewMuted) }) {
-                Icon(if (c.previewMuted) Glyphs.VolumeOff else Glyphs.VolumeOn, "Önizleme sesi", tint = Palette.Muted)
-            }
-            IconButton(onClick = toggleFullscreen) {
-                Icon(if (fullscreen) Glyphs.FullscreenExit else Glyphs.Fullscreen, if (fullscreen) "Tam ekrandan çık" else "Önizlemeyi büyüt", tint = Palette.Muted)
-            }
-        }
     }
 }
 
 @Composable
-private fun ToolBar(selected: Tool?, tools: List<Tool>, navPadding: Boolean = true, onSelect: (Tool) -> Unit) {
+private fun PreviewButtons(c: EditorController, a: EditorActions, fullscreen: Boolean, toggleFullscreen: () -> Unit) {
+    IconButton(onClick = { c.previewMuted = !c.previewMuted; a.setMuted(c.previewMuted) }) {
+        Icon(if (c.previewMuted) Glyphs.VolumeOff else Glyphs.VolumeOn, "Önizleme sesi", tint = Palette.Muted)
+    }
+    IconButton(onClick = toggleFullscreen) {
+        Icon(if (fullscreen) Glyphs.FullscreenExit else Glyphs.Fullscreen, if (fullscreen) "Tam ekrandan çık" else "Önizlemeyi büyüt", tint = Palette.Muted)
+    }
+}
+
+/** Telefon: altta yatay kaydırılan araçlar; adlar kesilmeden yazılır. */
+@Composable
+private fun ToolBar(selected: Tool?, tools: List<Tool>, onSelect: (Tool) -> Unit) {
     Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
-    Row(
-        Modifier.fillMaxWidth().background(Palette.Background).horizontalScroll(rememberScrollState())
-            .then(if (navPadding) Modifier.navigationBarsPadding() else Modifier).padding(horizontal = 4.dp, vertical = 4.dp),
-    ) {
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 6.dp, vertical = 4.dp)) {
+        tools.forEach { t -> ToolCell(t, t == selected, Modifier.widthIn(min = 62.dp).height(52.dp).padding(horizontal = 1.dp), 8.dp) { onSelect(t) } }
+    }
+}
+
+/** Tablet / TV: sağda dikey araç şeridi. */
+@Composable
+private fun ToolRail(selected: Tool?, tools: List<Tool>, last: Tool?, onSelect: (Tool) -> Unit) {
+    Column(Modifier.width(98.dp).fillMaxHeight().verticalScroll(rememberScrollState()).padding(horizontal = 6.dp, vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         tools.forEach { t ->
-            val on = t == selected
-            Column(
-                Modifier.width(66.dp).clip(RoundedCornerShape(10.dp)).clickable { onSelect(t) }
-                    .background(if (on) Palette.SurfaceHigh else Color.Transparent).padding(vertical = 6.dp)
-                    .semantics { this.selected = on; role = androidx.compose.ui.semantics.Role.Tab },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Icon(t.icon, null, Modifier.size(22.dp), tint = if (on) Palette.AccentText else Palette.Text)
-                Spacer(Modifier.height(3.dp))
-                Text(t.label, color = if (on) Palette.AccentText else Palette.Muted, style = MaterialTheme.typography.labelSmall,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
-            }
+            ToolCell(t, t == selected, Modifier.fillMaxWidth().height(56.dp).initialFocus(selected, enabled = selected == null && t == last), 2.dp) { onSelect(t) }
         }
     }
 }
 
-/** Tablet: araç seçilmemişken sağ bölmede büyük araç kutucukları. */
 @Composable
-private fun ToolGrid(tools: List<Tool>, onSelect: (Tool) -> Unit, modifier: Modifier) {
-    Column(modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Araçlar", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(start = 4.dp, bottom = 4.dp))
-        tools.chunked(3).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                row.forEach { t ->
-                    Column(
-                        Modifier.weight(1f).height(84.dp).clip(RoundedCornerShape(12.dp)).background(Palette.SurfaceHigh).clickable { onSelect(t) }.padding(8.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-                    ) {
-                        Icon(t.icon, null, Modifier.size(26.dp), tint = Palette.Text)
-                        Spacer(Modifier.height(6.dp))
-                        Text(t.label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    }
-                }
-                repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
-            }
-        }
+private fun ToolCell(t: Tool, on: Boolean, modifier: Modifier, pad: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    Column(
+        modifier.clip(Radius.control).background(if (on) Palette.SurfaceHigh else Color.Transparent)
+            .semantics { this.selected = on; role = androidx.compose.ui.semantics.Role.Tab }.clickable(onClick = onClick).padding(horizontal = pad),
+        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(t.icon, null, Modifier.size(22.dp), tint = if (on) Palette.AccentText else Palette.Text)
+        Text(t.label, color = if (on) Palette.Text else Palette.Muted, style = MaterialTheme.typography.labelSmall, maxLines = 1, softWrap = false, modifier = Modifier.padding(top = 3.dp))
     }
 }
 
-/** Oynatma çizgisinin altında bağlama göre hızlı işlemler: böl, anahtar kare, metin. */
+/** En sık üç işlem: böl, anahtar kare, metin. Dar yerde yalnızca simge. */
 @Composable
-private fun QuickBar(c: EditorController, seq: SequenceUi, openTool: (Tool) -> Unit) {
+private fun QuickBar(c: EditorController, seq: SequenceUi, compact: Boolean, modifier: Modifier, openTool: (Tool) -> Unit) {
+    val near = c.activeKeyframeNear(c.positionUs, 120_000) != null
     Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, bottom = 6.dp),
+        modifier.then(if (compact) Modifier else Modifier.horizontalScroll(rememberScrollState())).padding(horizontal = 10.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically,
     ) {
-        QuickChip(Glyphs.Cut, "Böl") { seq.split(seq.current) }
-        KeyframeButton(c)
-        QuickChip(Glyphs.Text, "Metin") { openTool(Tool.LAYER) }
+        QuickChip(Glyphs.Cut, "Böl", compact) { seq.split(seq.current) }
+        QuickChip(Glyphs.Keyframe, if (near) "Anahtar kareyi sil" else "Anahtar kare ekle", compact, tint = Palette.Keyframe) { if (near) c.deleteKeyframe() else c.addOrUpdateKeyframe() }
+        QuickChip(Glyphs.Text, "Metin", compact) { openTool(Tool.LAYER) }
     }
 }
 
 @Composable
-private fun QuickChip(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+private fun QuickChip(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, compact: Boolean, tint: Color = Palette.Text, onClick: () -> Unit) {
     Row(
-        Modifier.minimumInteractiveComponentSize().clip(RoundedCornerShape(18.dp)).background(Palette.SurfaceHigh).clickable(onClick = onClick).padding(horizontal = 12.dp, vertical = 7.dp),
+        Modifier.height(40.dp).clip(Radius.control).background(Palette.SurfaceHigh).clickable(onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(icon, null, Modifier.size(14.dp), tint = Palette.Text)
-        Spacer(Modifier.width(6.dp))
-        Text(label, color = Palette.Text, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
-    }
-}
-
-/** Anahtar kare ekle / sil. */
-@Composable
-private fun KeyframeButton(c: EditorController) {
-    val near = c.activeKeyframeNear(c.positionUs, 120_000) != null
-    Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-        Row(
-            Modifier.clip(RoundedCornerShape(18.dp)).background(if (near) Palette.Accent else Palette.SurfaceHigh)
-                .clickable { if (near) c.deleteKeyframe() else c.addOrUpdateKeyframe() }.padding(horizontal = 14.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(Glyphs.Keyframe, null, Modifier.size(14.dp), tint = if (near) Palette.OnAccent else Palette.Keyframe)
-            Spacer(Modifier.width(6.dp))
-            Text(if (near) "Anahtar kareyi sil" else "Anahtar kare ekle", color = if (near) Palette.OnAccent else Palette.Text,
-                style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
-        }
+        Icon(icon, if (compact) label else null, Modifier.size(18.dp), tint = tint)
+        if (!compact) Text(label, color = Palette.Text, style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false, modifier = Modifier.padding(start = 7.dp))
     }
 }
 
@@ -635,15 +620,12 @@ private fun ColorPanel(c: EditorController, a: EditorActions, seq: SequenceUi) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             Histogram(c.histogram, Modifier.weight(1f).height(44.dp))
             // Önce / sonra: basılı tut
+            val hold = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+            val held by hold.collectIsPressedAsState()
+            LaunchedEffect(held) { if (held != c.compareHold) { c.compareHold = held; a.redraw() } }
             Box(
-                Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.SurfaceHigh)
-                    .pointerInput(Unit) {
-                        detectTapGestures(onPress = {
-                            c.compareHold = true; a.redraw()
-                            tryAwaitRelease()
-                            c.compareHold = false; a.redraw()
-                        })
-                    }.padding(horizontal = 12.dp, vertical = 10.dp),
+                Modifier.clip(Radius.control).background(Palette.SurfaceHigh)
+                    .clickable(hold, androidx.compose.foundation.LocalIndication.current) {}.padding(horizontal = 12.dp, vertical = 11.dp),
             ) { Text("Önce / sonra", style = MaterialTheme.typography.labelLarge) }
         }
         Segmented(listOf(0, 1, 2, 3, 4), tab, { listOf("Filtre", "Işık", "Efekt", "Eğri", "HSL")[it] }, { tab = it }, Modifier.fillMaxWidth())
@@ -861,24 +843,8 @@ private fun StitchPanel(c: EditorController, a: EditorActions) {
 }
 
 @Composable
-private fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
-    Row(
-        modifier.border(1.dp, Palette.Outline, RoundedCornerShape(8.dp)).padding(2.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        options.forEach { o ->
-            val on = o == selected
-            Box(
-                Modifier.weight(1f).heightIn(min = 40.dp)
-                    .background(if (on) Palette.SurfaceHigh else Color.Transparent, RoundedCornerShape(6.dp))
-                    .clickable { onSelect(o) },
-                contentAlignment = Alignment.Center,
-            ) {
-                Text(label(o), color = if (on) Palette.AccentText else Palette.Muted, style = MaterialTheme.typography.labelLarge)
-            }
-        }
-    }
-}
+private fun <T> Segmented(options: List<T>, selected: T, label: (T) -> String, onSelect: (T) -> Unit, modifier: Modifier = Modifier) =
+    SegmentedTabs(options, selected, label, modifier, fill = true, onSelect = onSelect)
 
 @Composable
 private fun LabeledRow(label: String, content: @Composable RowScope.() -> Unit) {
@@ -893,14 +859,12 @@ private fun ActionButton(text: String, modifier: Modifier = Modifier, primary: B
     if (primary) {
         Button(
             onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 44.dp), elevation = null,
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Palette.SurfaceHigh, contentColor = Palette.Accent,
+            colors = ButtonDefaults.buttonColors(containerColor = Palette.SurfaceHigh, contentColor = Palette.AccentText,
                 disabledContainerColor = Palette.SurfaceHigh, disabledContentColor = Palette.Disabled),
         ) { Text(text, maxLines = 1) }
     } else {
         OutlinedButton(
             onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 44.dp),
-            shape = RoundedCornerShape(8.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, if (enabled) Palette.Outline else Palette.SurfaceHigh),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Palette.Text, disabledContentColor = Palette.Disabled),
         ) { Text(text, maxLines = 1) }
@@ -1171,9 +1135,9 @@ private fun roundSpeed(s: Double): Double = when {
 @Composable
 private fun Chip(label: String, on: Boolean, onClick: () -> Unit) {
     Box(
-        Modifier.minimumInteractiveComponentSize().semantics { selected = on; role = androidx.compose.ui.semantics.Role.Tab }.clip(RoundedCornerShape(16.dp)).background(if (on) Palette.Accent else Palette.SurfaceHigh).clickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 7.dp),
-    ) { Text(label, color = if (on) Palette.OnAccent else Palette.Text, style = MaterialTheme.typography.labelLarge) }
+        Modifier.minimumInteractiveComponentSize().semantics { selected = on; role = androidx.compose.ui.semantics.Role.Tab }.clip(Radius.control).background(if (on) Palette.Text else Palette.SurfaceHigh).clickable(onClick = onClick)
+            .padding(horizontal = 14.dp, vertical = 9.dp),
+    ) { Text(label, color = if (on) Palette.Background else Palette.Text, style = MaterialTheme.typography.labelLarge) }
 }
 
 @Composable
@@ -1235,7 +1199,10 @@ private fun AutoPanel(c: EditorController, a: EditorActions) {
         }
         Text("Derin takip", style = MaterialTheme.typography.titleSmall)
         if (c.trackSelecting) {
-            Text("Önizlemedeki yeşil kutulardan birine dokun ya da hedefin çevresine parmağınla kutu çiz.",
+            if (c.trackCandidates.isNotEmpty()) Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                c.trackCandidates.forEachIndexed { i, b -> Chip("${i + 1}. ${b.label.ifEmpty { "Nesne" }}", b == c.trackTarget) { c.trackTarget = b } }
+            }
+            Text("Önerilen hedeflerden birini seç, önizlemede yeşil kutuya dokun ya da hedefin çevresine kutu çiz.",
                 color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionButton("Takibi başlat", Modifier.weight(1.4f), primary = true, enabled = c.trackTarget != null) { a.deepTrack() }
@@ -1262,7 +1229,7 @@ private fun AutoPanel(c: EditorController, a: EditorActions) {
                 listOf(15, 30, 60).forEach { sec -> ActionButton("$sec sn", Modifier.weight(1f)) { a.autoHighlights(sec) } }
             }
         }
-        Text("Kişi, ses ve hareketin en yoğun olduğu anlardan kısa bir kurgu oluşturur. Tümü telefonda, internetsiz çalışır.",
+        Text("Kişi, ses ve hareketin en yoğun olduğu anlardan kısa bir kurgu oluşturur. Tümü cihazda, internetsiz çalışır.",
             color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
     }
 }
@@ -1499,7 +1466,7 @@ private fun StickerDialog(onDismiss: () -> Unit, onPick: (String) -> Unit) {
                 }
             }
         },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Kapat") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Kapat") } },
         containerColor = Palette.Surface, tonalElevation = 0.dp,
     )
 }
@@ -1522,7 +1489,7 @@ private fun CaptionDialog(modes: List<Pair<String, String>>, onDismiss: () -> Un
                 if (modes.isEmpty()) Text("Bu klipte ses yok.", color = Palette.Error, style = MaterialTheme.typography.bodyMedium)
             }
         },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Vazgeç") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Vazgeç") } },
         containerColor = Palette.Surface, tonalElevation = 0.dp,
     )
 }
@@ -1534,8 +1501,8 @@ private fun TextDialog(initial: String, style: com.mhmmtbg.x5reframe.model.Layer
         onDismissRequest = onDismiss,
         title = { Text("Metin") },
         text = { androidx.compose.material3.OutlinedTextField(text, { text = it }, minLines = 1, maxLines = 4) },
-        confirmButton = { androidx.compose.material3.TextButton(onClick = { if (text.isNotBlank()) onOk(text.trim(), style) }) { Text("Tamam", color = Palette.AccentText) } },
-        dismissButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Vazgeç") } },
+        confirmButton = { TextButton(onClick = { if (text.isNotBlank()) onOk(text.trim(), style) }) { Text("Tamam", color = Palette.AccentText) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Vazgeç") } },
         containerColor = Palette.Surface, tonalElevation = 0.dp,
     )
 }
@@ -1645,7 +1612,7 @@ private fun AudioPanel(c: EditorController, a: EditorActions, seq: SequenceUi) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
         if (au.musicUri == null) {
             ActionButton("+ Müzik ekle", Modifier.fillMaxWidth(), primary = true) { seq.pickMusic() }
-            Text("Telefondaki bir şarkıyı arka plana ekle. Video uzunluğuna göre kırpılır ya da döngüye alınır.",
+            Text("Cihazdaki bir şarkıyı arka plana ekle. Video uzunluğuna göre kırpılır ya da döngüye alınır.",
                 color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
         } else {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -1687,8 +1654,10 @@ private fun AudioPanel(c: EditorController, a: EditorActions, seq: SequenceUi) {
         SwitchRow("Gürültü azaltma (rüzgâr, uğultu)", au.denoise) { seq.updateAudio(au.copy(denoise = it)) }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Outline))
         // Seslendirme
+        if (Device.hasMic(androidx.compose.ui.platform.LocalContext.current)) {
         ActionButton(if (c.voiceRecording) "■ Kaydı durdur" else "● Seslendirme kaydet", Modifier.fillMaxWidth(), primary = !c.voiceRecording) { a.toggleVoice() }
         Text("Oynatma çizgisinden başlar; kayıt sırasında video sessiz oynar.", color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
+        }
         au.voices.forEachIndexed { vi, v ->
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("🎙 ${"%.1f".format(v.startUs / 1e6)} sn · ${"%.1f".format(v.durationUs / 1e6)} sn", Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
@@ -1720,14 +1689,11 @@ private fun VolumeRow(label: String, value: Float, onCommit: (Float) -> Unit) {
 @Composable
 private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().toggleable(checked, role = androidx.compose.ui.semantics.Role.Switch, onValueChange = onChange).padding(vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
-        Switch(
-            checked = checked, onCheckedChange = onChange,
-            colors = SwitchDefaults.colors(checkedTrackColor = Palette.Accent, checkedThumbColor = Palette.OnAccent),
-        )
+        SwitchMark(checked)
     }
 }
 
@@ -1776,8 +1742,8 @@ internal fun ExportSheet(c: EditorController, a: EditorActions, seq: SequenceUi)
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    ActionButton("Aç", Modifier.weight(1f), primary = true) { a.open(ex.uri) }
-                    ActionButton("Paylaş", Modifier.weight(1f)) { a.share(ex.uri) }
+                    ActionButton("İzle", Modifier.weight(1f), primary = true) { a.open(ex.uri) }
+                    if (LocalDevice.current != Device.TV) ActionButton("Paylaş", Modifier.weight(1f)) { a.share(ex.uri) }
                 }
                 ActionButton("Yeni dışa aktarım", Modifier.fillMaxWidth()) { c.exportUi = EditorController.ExportUi.Idle }
             }
@@ -1842,8 +1808,7 @@ internal fun ExportSheet(c: EditorController, a: EditorActions, seq: SequenceUi)
                 }
               }
                 Button(
-                    onClick = { a.startExport(whole, format) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp), elevation = null,
-                    shape = RoundedCornerShape(10.dp),
+                    onClick = { a.startExport(whole, format) }, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp).initialFocus(),
                     colors = ButtonDefaults.buttonColors(containerColor = Palette.Accent, contentColor = Palette.OnAccent),
                 ) { Text("Başlat") }
             }

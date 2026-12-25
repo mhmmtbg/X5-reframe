@@ -41,7 +41,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,8 +54,22 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.mhmmtbg.x5reframe.pick.PickFiles
+import com.mhmmtbg.x5reframe.pick.PickKind
+import com.mhmmtbg.x5reframe.pick.PickRequest
+import com.mhmmtbg.x5reframe.ui.Device
 import com.mhmmtbg.x5reframe.ui.Glyphs
+import com.mhmmtbg.x5reframe.ui.kit.IconButton
+import com.mhmmtbg.x5reframe.ui.kit.IconLabelButton
+import com.mhmmtbg.x5reframe.ui.kit.LocalDevice
+import com.mhmmtbg.x5reframe.ui.kit.Radius
+import com.mhmmtbg.x5reframe.ui.kit.SegmentedTabs
+import com.mhmmtbg.x5reframe.ui.kit.TextButton
+import com.mhmmtbg.x5reframe.ui.kit.initialFocus
 import com.mhmmtbg.x5reframe.ui.theme.Palette
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import com.mhmmtbg.x5reframe.ui.theme.X5Theme
 
 /**
@@ -73,6 +86,8 @@ class CameraActivity : AppCompatActivity() {
     private var camState by mutableStateOf<CamState?>(null)
     private var files by mutableStateOf<List<CamFile>>(emptyList())
     private var selected by mutableStateOf<Set<String>>(emptySet())
+    private var selecting by mutableStateOf(false)
+    private val device by lazy { Device.of(this) }
     private var listProgress by mutableStateOf("")
     /** Telefondaki (albüm klasöründeki) dosya adları */
     private var localNames by mutableStateOf<Map<String, Long>>(emptyMap())
@@ -84,7 +99,8 @@ class CameraActivity : AppCompatActivity() {
     }.start()
     private val prefs by lazy { getSharedPreferences("prefs", MODE_PRIVATE) }
 
-    private val folderPicker = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri ->
+    private val folderPicker = registerForActivityResult(PickFiles()) { uris ->
+        val uri = uris.firstOrNull()
         if (uri != null) {
             runCatching {
                 contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
@@ -113,8 +129,8 @@ class CameraActivity : AppCompatActivity() {
 
     private fun preview(f: CamFile) {
         if (previewing != null) return
-        if (f.isPhoto) { message = "Fotoğrafı görmek için telefona aktar (fotoğraflar küçüktür)"; return }
-        val lrv = lrvFor(f) ?: run { message = "Bu çekimin önizleme dosyası (LRV) kamerada yok; görmek için telefona aktar."; return }
+        if (f.isPhoto) { message = "Fotoğrafı görmek için ${device.to} aktar (fotoğraflar küçüktür)"; return }
+        val lrv = lrvFor(f) ?: run { message = "Bu çekimin önizleme dosyası (LRV) kamerada yok; görmek için ${device.to} aktar."; return }
         previewCancel = false
         previewing = f.name to 0f
         Thread {
@@ -218,12 +234,12 @@ class CameraActivity : AppCompatActivity() {
         if (CameraDownloads.target(this) == null) {
             pendingDownload = list
             message = "Aktarılacak klasörü seç (Albüm'deki kamera klasörü ile aynı olabilir)."
-            folderPicker.launch(null)
+            folderPicker.launch(PickRequest(PickKind.FOLDER))
             return
         }
         val withLrv = list.flatMap { f -> listOfNotNull(f, lrvFor(f)) }
         CameraDownloads.enqueue(this, withLrv)
-        selected = emptySet()
+        selected = emptySet(); selecting = false
         message = "${list.size} çekim aktarılıyor"
     }
 
@@ -232,7 +248,7 @@ class CameraActivity : AppCompatActivity() {
             val urls = list.flatMap { f -> listOfNotNull(f, lrvFor(f)) }.map { it.url }
             val r = runCatching { CameraLink.client().delete(urls) }
             runOnUiThread {
-                r.onSuccess { files = files.filter { it.url !in urls }; selected = emptySet(); message = "${list.size} çekim kameradan silindi" }
+                r.onSuccess { files = files.filter { it.url !in urls }; selected = emptySet(); selecting = false; message = "${list.size} çekim kameradan silindi" }
                     .onFailure { message = "Silinemedi: ${it.message}" }
             }
         }.start()
@@ -242,14 +258,15 @@ class CameraActivity : AppCompatActivity() {
     @Composable
     private fun Screen() {
         var confirmDelete by remember { mutableStateOf<List<CamFile>?>(null) }
-        BackHandler(enabled = selected.isNotEmpty()) { selected = emptySet() }
-        Column(Modifier.fillMaxSize().background(Palette.Background)) {
-            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 8.dp, top = 8.dp).height(52.dp),
+        val clear = { selecting = false; selected = emptySet() }
+        BackHandler(enabled = selecting) { clear() }
+        val tv = LocalDevice.current == Device.TV
+        Column(Modifier.fillMaxSize().background(Palette.Background).then(if (tv) Modifier.padding(horizontal = 32.dp, vertical = 18.dp) else Modifier)) {
+            Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 8.dp, top = 8.dp).height(56.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(44.dp).clip(CircleShape).clickable { if (selected.isNotEmpty()) selected = emptySet() else finish() },
-                    contentAlignment = Alignment.Center) { Icon(if (selected.isNotEmpty()) Glyphs.Close else Glyphs.Back, "Geri", tint = Palette.Text) }
-                Column(Modifier.weight(1f)) {
-                    Text(if (selected.isNotEmpty()) "${selected.size} seçildi" else (info?.model ?: "Insta360").replace("Insta360 ", ""), style = MaterialTheme.typography.headlineSmall)
+                IconButton({ if (selecting) clear() else finish() }) { Icon(if (selecting) Glyphs.Close else Glyphs.Back, "Geri", tint = Palette.Text) }
+                Column(Modifier.weight(1f).padding(start = 4.dp)) {
+                    Text(if (selecting) "${selected.size} seçildi" else (info?.model ?: "Kamera").replace("Insta360 ", ""), style = MaterialTheme.typography.titleLarge)
                     camState?.let { s ->
                         Text(listOfNotNull(
                             if (s.battery >= 0) "Pil %${(s.battery * 100).toInt()}" else null,
@@ -258,12 +275,10 @@ class CameraActivity : AppCompatActivity() {
                         ).joinToString(" · "), color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
                     }
                 }
-                if (phase == Phase.READY && selected.isEmpty()) {
-                    Box(Modifier.size(44.dp).clip(CircleShape).clickable { byDay = !byDay }, contentAlignment = Alignment.Center) {
-                        Icon(if (byDay) Glyphs.Album else Glyphs.Projects, if (byDay) "Izgara" else "Güne göre", tint = Palette.Text)
-                    }
-                    Text("Yenile", color = Palette.AccentText, style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.clickable { load() }.padding(8.dp))
+                if (phase == Phase.READY && !selecting) {
+                    TextButton({ selecting = true }) { Text("Seç") }
+                    IconButton({ byDay = !byDay }) { Icon(if (byDay) Glyphs.Album else Glyphs.Projects, if (byDay) "Izgara" else "Güne göre", tint = Palette.Text) }
+                    IconButton({ load() }) { Icon(Glyphs.Refresh, "Yenile", tint = Palette.Text) }
                 }
             }
             message?.let {
@@ -293,18 +308,12 @@ class CameraActivity : AppCompatActivity() {
                         ) {
                             item(span = { GridItemSpan(maxLineSpan) }) {
                                 Column {
-                                    // Insta360 albümündeki gibi tür sekmeleri
                                     val all = allShots()
-                                    Row(Modifier.padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                                        listOf("Tümü" to all.size, "Video" to all.count { it.isVideo }, "Fotoğraf" to all.count { it.isPhoto }).forEachIndexed { k, (label, n) ->
-                                            Column(Modifier.clickable { kindTab = k }.padding(vertical = 6.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                                Text("$label $n", style = MaterialTheme.typography.titleSmall, color = if (kindTab == k) Palette.Text else Palette.Muted)
-                                                Box(Modifier.padding(top = 4.dp).width(28.dp).height(3.dp).background(if (kindTab == k) Palette.Accent else Color.Transparent, RoundedCornerShape(2.dp)))
-                                            }
-                                        }
-                                    }
-                                    Text("Dokun: önizle (indirmeden) · Uzun bas: seç ve telefona aktar", color = Palette.Muted,
-                                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp))
+                                    val counts = listOf(all.size, all.count { it.isVideo }, all.count { it.isPhoto })
+                                    SegmentedTabs(listOf(0, 1, 2), kindTab, { listOf("Tümü", "Video", "Fotoğraf")[it] + " ${counts[it]}" },
+                                        Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) { kindTab = it }
+                                    Text("Açınca indirmeden önizlenir. ${LocalDevice.current.To} aktarmak için Seç'i kullan ya da uzun bas.", color = Palette.Muted,
+                                        style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp))
                                 }
                             }
                             groups.forEach { (day, dayList) ->
@@ -316,13 +325,13 @@ class CameraActivity : AppCompatActivity() {
                                 val sel = f.url in selected
                                 val dl = CameraDownloads.items.lastOrNull { it.file.url == f.url }
                                 val have = localNames[f.name]?.let { it == f.size || f.size <= 0 } ?: false
-                                Tile(f, sel, selected.isNotEmpty(), have, dl, Modifier.combinedClickable(
+                                Tile(f, sel, selecting, have, dl, Modifier.combinedClickable(
                                     onClick = {
                                         val k = f.url
-                                        if (selected.isNotEmpty()) selected = if (k in selected) selected - k else selected + k
+                                        if (selecting) selected = if (k in selected) selected - k else selected + k
                                         else preview(f)
                                     },
-                                    onLongClick = { selected = selected + f.url },
+                                    onLongClick = { selecting = true; selected = selected + f.url },
                                 ))
                             }
                             }
@@ -348,18 +357,14 @@ class CameraActivity : AppCompatActivity() {
                 }
             }
             Transfers()
-            if (selected.isNotEmpty()) {
+            if (selecting && selected.isNotEmpty()) {
                 val chosen = files.filter { it.url in selected }
                 val bytes = chosen.sumOf { f -> f.size + (lrvFor(f)?.size ?: 0) }
                 Row(Modifier.fillMaxWidth().background(Palette.Surface).navigationBarsPadding().padding(12.dp),
                     horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${"%.1f".format(bytes / 1e9)} GB", color = Palette.Muted, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
-                    Text("Kameradan sil", color = Palette.Error, style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.clip(RoundedCornerShape(10.dp)).border(1.dp, Palette.Outline, RoundedCornerShape(10.dp))
-                            .clickable { confirmDelete = chosen }.padding(horizontal = 14.dp, vertical = 10.dp))
-                    Text("Telefona aktar", color = Palette.OnAccent, style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.Accent)
-                            .clickable { startDownload(chosen) }.padding(horizontal = 14.dp, vertical = 10.dp))
+                    TextButton({ confirmDelete = chosen }) { Text("Kameradan sil", color = Palette.Error) }
+                    IconLabelButton(Glyphs.Save, "${LocalDevice.current.To} aktar", primary = true) { startDownload(chosen) }
                 }
             }
         }
@@ -369,7 +374,7 @@ class CameraActivity : AppCompatActivity() {
                 title = { Text("Kameradan silinsin mi?") },
                 text = { Text("${list.size} çekim (önizleme dosyalarıyla) kameranın SD kartından kalıcı olarak silinir.") },
                 confirmButton = { TextButton(onClick = { confirmDelete = null; delete(list) }) { Text("Sil", color = Palette.Error) } },
-                dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Vazgeç") } },
+                dismissButton = { TextButton({ confirmDelete = null }, Modifier.initialFocus()) { Text("Vazgeç") } },
                 containerColor = Palette.Surface, tonalElevation = 0.dp,
             )
         }
@@ -382,31 +387,36 @@ class CameraActivity : AppCompatActivity() {
         val colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Palette.Accent, unfocusedBorderColor = Palette.Outline,
             focusedTextColor = Palette.Text, unfocusedTextColor = Palette.Text, cursorColor = Palette.Accent,
             focusedLabelColor = Palette.Accent, unfocusedLabelColor = Palette.Muted)
-        Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Kameraya kablosuz bağlan", style = MaterialTheme.typography.titleMedium)
-            listOf(
-                "1. Kamerada ekranı aşağı kaydırıp Wi-Fi'yi aç (kamera kendi ağını kurar).",
-                "2. Aşağıdan \"Bağlan\"a dokun; açılan pencerede kameranın ağını (adı \"X5 …\" ile başlar) seç.",
-                "3. Bağlanınca çekimler listelenir. Hiçbir şey kendiliğinden inmez: dokununca önizlenir (telefona kaydedilmez), uzun basıp seçtiklerini \"Telefona aktar\" ile indirirsin.",
-            ).forEach { Text(it, color = Palette.Muted, style = MaterialTheme.typography.bodyMedium) }
-            Text("Resmi uygulama kameraya bağlıysa önce onu kapat; kamera aynı anda tek bağlantı kabul eder. Parola, kamerada Ayarlar > Wi-Fi bölümünde yazar.",
-                color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
+        val d = LocalDevice.current
+        Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding(), contentAlignment = Alignment.TopCenter) {
+        Column(Modifier.widthIn(max = 600.dp).padding(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Text("Kameraya kablosuz bağlan", style = MaterialTheme.typography.titleLarge)
+            Column(Modifier.fillMaxWidth().clip(Radius.card).background(Palette.Surface).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                listOf(
+                    "Kamerada ekranı aşağı kaydırıp Wi-Fi'yi aç.",
+                    if (d == Device.TV) "Bağlan'ı seç ve kameranın ağını (adı X5 ile başlar) onayla. Pencere açılmazsa TV'nin Wi-Fi ayarlarından kameranın ağına bağlanıp \"Zaten bağlı\"yı seç."
+                    else "Bağlan'a dokun ve açılan pencerede kameranın ağını (adı X5 ile başlar) seç.",
+                    "Çekimler listelenir. Hiçbiri kendiliğinden inmez; yalnızca seçtiklerin ${d.to} aktarılır.",
+                ).forEachIndexed { i, t ->
+                    Row {
+                        Text("${i + 1}", color = Palette.AccentText, style = MaterialTheme.typography.titleSmall, modifier = Modifier.width(24.dp))
+                        Text(t, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
             OutlinedTextField(ssid, { ssid = it; prefs.edit().putString("cam_ssid", it).apply() }, Modifier.fillMaxWidth(),
                 label = { Text("Ağ adı başlangıcı") }, singleLine = true, colors = colors)
             OutlinedTextField(pass, { pass = it; prefs.edit().putString("cam_pass", it).apply() }, Modifier.fillMaxWidth(),
-                label = { Text("Wi-Fi parolası") }, singleLine = true, colors = colors)
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(if (connecting) "Bağlanıyor…" else "Bağlan", color = Palette.OnAccent, style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.Accent)
-                        .clickable(enabled = !connecting) { connect() }.padding(horizontal = 20.dp, vertical = 11.dp))
-                Text("Telefon zaten bağlı", color = Palette.AccentText, style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.clickable(enabled = !connecting) {
-                        Thread {
-                            val n = CameraLink.findExisting(this@CameraActivity)
-                            runOnUiThread { if (n != null) load() else message = "Bağlı Wi-Fi'de kamera bulunamadı. Wi-Fi ayarlarında kameranın ağına bağlı olduğundan emin ol." }
-                        }.start()
-                    }.padding(8.dp))
+                label = { Text("Wi-Fi parolası (kamerada Ayarlar › Wi-Fi)") }, singleLine = true, colors = colors)
+            IconLabelButton(Glyphs.Wifi, if (connecting) "Bağlanıyor…" else "Bağlan", Modifier.fillMaxWidth().initialFocus(), primary = true, enabled = !connecting) { connect() }
+            IconLabelButton(Glyphs.Check, "Zaten bağlı", Modifier.fillMaxWidth(), enabled = !connecting) {
+                Thread {
+                    val n = CameraLink.findExisting(this@CameraActivity)
+                    runOnUiThread { if (n != null) load() else message = "Bağlı Wi-Fi'de kamera bulunamadı. Wi-Fi ayarlarında kameranın ağına bağlı olduğundan emin ol." }
+                }.start()
             }
+            Text("Resmi uygulama kameraya bağlıysa önce onu kapat; kamera aynı anda tek bağlantı kabul eder.", color = Palette.Muted, style = MaterialTheme.typography.bodySmall)
+        }
         }
     }
 
@@ -449,7 +459,7 @@ class CameraActivity : AppCompatActivity() {
                 dl?.status == CameraDownloads.Status.RUNNING -> "%${if (f.size > 0) (dl.bytes * 100 / f.size) else 0}"
                 dl?.status == CameraDownloads.Status.WAITING -> "Sırada"
                 dl?.status == CameraDownloads.Status.FAILED -> "Hata"
-                have -> "Telefonda"
+                have -> LocalDevice.current.At
                 else -> null
             }
             badge?.let {

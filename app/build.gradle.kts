@@ -11,8 +11,8 @@ android {
         applicationId = "com.mhmmtbg.x5reframe"
         minSdk = 29
         targetSdk = 34
-        versionCode = 48
-        versionName = "4.1.0"
+        versionCode = 49
+        versionName = "5.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -32,10 +32,22 @@ android {
             signingConfig = signingConfigs.getByName("stable")
         }
         release {
-            isMinifyEnabled = false
-            // Telefonlar 64 bit ARM: diğer mimarilerin yerel kütüphaneleri APK'yı gereksiz büyütüyor.
-            ndk { abiFilters += listOf("arm64-v8a") }
+            // R8: kullanılmayan kod ve kaynaklar atılır, açılış hızlanır. Adlar korunur (hata kayıtları okunur kalsın).
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("stable")
+        }
+    }
+
+    // Mimari başına ayrı APK: telefon / tablet / yeni TV'ler arm64, çoğu TV ve TV çubuğu 32 bit armeabi-v7a.
+    // x86 paketleri yalnızca emülatör testleri içindir.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+            isUniversalApk = false
         }
     }
 

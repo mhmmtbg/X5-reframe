@@ -30,6 +30,10 @@ import androidx.lifecycle.lifecycleScope
 import com.mhmmtbg.x5reframe.insv.ClipInfo
 import com.mhmmtbg.x5reframe.media.Exporter
 import com.mhmmtbg.x5reframe.media.Player
+import com.mhmmtbg.x5reframe.pick.Docs
+import com.mhmmtbg.x5reframe.pick.PickFiles
+import com.mhmmtbg.x5reframe.pick.PickKind
+import com.mhmmtbg.x5reframe.pick.PickRequest
 import com.mhmmtbg.x5reframe.ui.EditorActions
 import com.mhmmtbg.x5reframe.ui.EditorController
 import com.mhmmtbg.x5reframe.ui.EditorScreen
@@ -67,6 +71,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     private var cameFromViewer = false
     /** Kameradan kablosuz önizleme (indirilmemiş çekim): yalnızca bakılır, kaydedilmez. */
     private var previewOnly = false
+    /** Dışa aktarılan videoyu izleme (uygulama içi oynatıcı): proje oluşturulmaz. */
+    private var playOnly = false
     private var editorStartTool by mutableStateOf<String?>(null)
     private var exportSheetOnStart = false
     private var cleanToggles by mutableStateOf(0)
@@ -80,7 +86,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     private var surfW = 0
     private var surfH = 0
 
-    private val imagePicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.GetContent()) { uri ->
+    private val imagePicker = registerForActivityResult(PickFiles()) { uris ->
+        val uri = uris.firstOrNull()
         if (uri != null) importImage(uri)
     }
 
@@ -106,7 +113,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     private var projectAudio by mutableStateOf(com.mhmmtbg.x5reframe.project.ProjectAudio())
     private var musicPreview: android.media.MediaPlayer? = null
 
-    private val musicPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+    private val musicPicker = registerForActivityResult(PickFiles()) { uris ->
+        val uri = uris.firstOrNull()
         if (uri != null) {
             runCatching { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             setAudio(projectAudio.copy(musicUri = uri, musicName = displayName(uri)))
@@ -740,7 +748,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     }
 
     /** .cube LUT içe aktar: doğrulanıp uygulama klasörüne kopyalanır ve hemen uygulanır. */
-    private val lutPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+    private val lutPicker = registerForActivityResult(PickFiles()) { uris ->
+        val uri = uris.firstOrNull()
         if (uri == null) return@registerForActivityResult
         val c = controller ?: return@registerForActivityResult
         Thread {
@@ -762,7 +771,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
         }.start()
     }
 
-    private val addClipPicker = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+    private val addClipPicker = registerForActivityResult(PickFiles()) { uris ->
+        val uri = uris.firstOrNull()
         if (uri != null) {
             runCatching { contentResolver.takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION) }
             addSegment(uri)
@@ -778,8 +788,10 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
         viewer = intent.getBooleanExtra(EXTRA_VIEWER, false)
         cameFromViewer = viewer
         previewOnly = intent.getStringExtra(EXTRA_PREVIEW_META) != null
+        playOnly = intent.getBooleanExtra(EXTRA_PLAY, false)
+        if (playOnly) autoPlayNext = true
         // Kablosuz önizleme: proje kaydedilmez
-        if (previewOnly) store.readOnly = true
+        if (previewOnly || playOnly) store.readOnly = true
         setContent {
             X5Theme {
                 val c = controller
@@ -799,7 +811,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             }
         }
         lifecycleScope.launch {
-            val reuse = if (existing == null && viewer && !previewOnly) withContext(Dispatchers.IO) {
+            val reuse = if (existing == null && viewer && !previewOnly && !playOnly) withContext(Dispatchers.IO) {
                 store.list().firstOrNull { it.segments.size == 1 && it.segments[0].clipUri == newUri }
             } else null
             val proj = existing ?: reuse ?: run {
@@ -884,7 +896,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             clipCache[seg.clipUri.toString()] = clip
             val c = EditorController(clip, proj.name, seg.edit)
             // Ağır normal videolar: hazırsa önizleme kopyasıyla oynat, değilse arka planda hazırla
-            val wantProxy = com.mhmmtbg.x5reframe.media.Proxies.enabled(this@EditorActivity) && com.mhmmtbg.x5reframe.media.Proxies.needed(clip)
+            val wantProxy = com.mhmmtbg.x5reframe.media.Proxies.enabled(this@EditorActivity) && !playOnly && com.mhmmtbg.x5reframe.media.Proxies.needed(clip)
             val preview = if (wantProxy) withContext(Dispatchers.IO) { com.mhmmtbg.x5reframe.media.Proxies.ready(this@EditorActivity, clip) } else null
             if (wantProxy && preview == null) buildProxy(clip)
             c.proxyNote = if (preview != null) "önizleme kopyası" else null
@@ -995,7 +1007,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
         segments = segments,
         current = segIndex,
         select = { i -> if (i != segIndex) openSegment(i) },
-        add = { addClipPicker.launch(arrayOf("video/*", "image/*", "application/octet-stream", "*/*")) },
+        add = { addClipPicker.launch(PickRequest(PickKind.MEDIA)) },
         move = { i, dir ->
             storeCurrentEdit()
             val list = segments.toMutableList()
@@ -1063,7 +1075,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             updateSegments(list, segIndex, reopen = false)
         },
         audio = projectAudio,
-        pickMusic = { musicPicker.launch(arrayOf("audio/*")) },
+        pickMusic = { musicPicker.launch(PickRequest(PickKind.AUDIO)) },
         updateAudio = { a -> setAudio(a) },
         setTransition = { i, tr ->
             storeCurrentEdit()
@@ -1115,7 +1127,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             gyroRef = null; gyroStartView = c.currentView
             sensors.getDefaultSensor(android.hardware.Sensor.TYPE_GAME_ROTATION_VECTOR)?.let {
                 sensors.registerListener(gyroListener, it, android.hardware.SensorManager.SENSOR_DELAY_GAME)
-            } ?: c.say("Telefonda hareket sensörü yok; parmakla bak", false)
+            } ?: c.say("Cihazda hareket sensörü yok; parmakla bak", false)
         }
         if (!p.playing) p.play()
     }
@@ -1225,17 +1237,22 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             prefs.edit().putStringSet("favorites", set).apply()
             c.say(if (favorite) "Favorilere eklendi" else "Favorilerden çıkarıldı")
         },
-        delete = if (!previewOnly && android.provider.DocumentsContract.isDocumentUri(this, c.clip.uri)) ({ deleteClip(c) }) else null,
+        delete = if (!previewOnly && !playOnly && Docs.canDelete(this, c.clip.uri)) ({ deleteClip(c) }) else null,
         previewOnly = previewOnly,
         download = if (previewOnly) ({ setResult(RESULT_OK, Intent().putExtra(RESULT_DOWNLOAD, true)); finish() }) else null,
+        playOnly = playOnly,
+        share = if (playOnly && !com.mhmmtbg.x5reframe.ui.Device.isTv(this)) ({ player?.pause(); actions(c).share(c.clip.uri) }) else null,
+        edit = if (playOnly) ({
+            startActivity(Intent(this, EditorActivity::class.java).setData(c.clip.uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); finish()
+        }) else null,
     )
 
     /** Kameradaki çekimi ve LRV kopyasını sil; projesini de kaldır. */
     private fun deleteClip(c: EditorController) {
         player?.pause()
-        val ok = runCatching { android.provider.DocumentsContract.deleteDocument(contentResolver, c.clip.uri) }.getOrDefault(false)
+        val ok = Docs.delete(this, c.clip.uri)
         if (!ok) { c.say("Silinemedi: klasöre yazma izni yok. Ayarlar'dan klasörü yeniden seç.", false); return }
-        c.clip.lrv?.uri?.let { runCatching { android.provider.DocumentsContract.deleteDocument(contentResolver, it) } }
+        c.clip.lrv?.uri?.let { Docs.delete(this, it) }
         project?.let { store.delete(it.id) }
         project = null
         finish()
@@ -1348,9 +1365,11 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
         startExport = { whole, format -> startExport(c, whole, format) },
         cancelExport = { com.mhmmtbg.x5reframe.export.ExportManager.cancelCurrent() },
         open = { uri ->
-            runCatching {
-                startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, contentResolver.getType(uri) ?: "video/mp4").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
-            }
+            val type = contentResolver.getType(uri) ?: "video/mp4"
+            // Videolar uygulama içinde oynar (TV'de başka oynatıcı olmayabilir); GIF ve ses sistem uygulamasında açılır
+            if (type.startsWith("video")) play(this, uri)
+            else runCatching { startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, type).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) }
+                .onFailure { c.say("Bu dosyayı açacak uygulama yok", false) }
         },
         share = { uri ->
             startActivity(
@@ -1361,7 +1380,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             )
         },
         setMuted = { player?.setMuted(it); syncMusic(player?.playing == true) },
-        pickImage = { imagePicker.launch("image/*") },
+        pickImage = { imagePicker.launch(PickRequest(PickKind.IMAGE)) },
         autoFrame = {
             // Akıllı kadraj tek çekimdir: sabitlenmiş (ufuk düz, gidişi izleyen) görünümde kişileri / ileri yönü izler.
             val s0 = c.state
@@ -1466,7 +1485,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             }
         },
         redraw = { player?.requestRedraw() },
-        importLut = { lutPicker.launch(arrayOf("*/*")) },
+        importLut = { lutPicker.launch(PickRequest(PickKind.LUT)) },
         lutFiles = { java.io.File(filesDir, "luts").listFiles { f -> f.extension.equals("cube", true) }.orEmpty().sortedBy { it.name.lowercase() } },
         dynamicStitch = { getSharedPreferences("prefs", MODE_PRIVATE).getBoolean("dynamic_stitch", true) },
         setDynamicStitch = { on ->
@@ -1480,11 +1499,13 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     @SuppressLint("ClickableViewAccessibility")
     private fun createSurface(ctx: android.content.Context): SurfaceView {
         val sv = SurfaceView(ctx)
-        // Önizleme tamponu en fazla ~1440 px: büyük ekran / tablette GPU ve bellek yükü düşer, görüntü yine keskin
+        // Önizleme tamponu en fazla ~1440 px (belleği az cihazda, çoğu TV'de 1080 px): GPU ve bellek yükü düşer
+        sv.isFocusable = false
+        val maxPx = if (com.mhmmtbg.x5reframe.ui.Device.lowMemory(this)) 1080f else 1440f
         sv.addOnLayoutChangeListener { v, l, t, r, b, _, _, _, _ ->
             val w = r - l; val h = b - t
             if (w > 0 && h > 0) {
-                val k = minOf(1f, 1440f / maxOf(w, h))
+                val k = minOf(1f, maxPx / maxOf(w, h))
                 if (k < 1f) (v as SurfaceView).holder.setFixedSize((w * k).toInt() / 2 * 2, (h * k).toInt() / 2 * 2)
                 else (v as SurfaceView).holder.setSizeFromLayout()
             }
@@ -1508,7 +1529,8 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
             }
         })
         val taps = android.view.GestureDetector(ctx, object : android.view.GestureDetector.SimpleOnGestureListener() {
-            override fun onDoubleTap(e: MotionEvent): Boolean { if (viewer) cleanToggles++; return true }
+            override fun onDoubleTap(e: MotionEvent): Boolean { if (viewer && !playOnly) cleanToggles++; return true }
+            override fun onSingleTapConfirmed(e: MotionEvent): Boolean { if (playOnly) cleanToggles++; return true }
         })
         // İki parmak: açı ve uzaklık (döndürme / büyütme için)
         var prevAngle = Float.NaN
@@ -1524,6 +1546,7 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
         sv.setOnTouchListener { v, e ->
             val c = controller ?: return@setOnTouchListener false
             taps.onTouchEvent(e)
+            if (playOnly && !c.clip.is360) return@setOnTouchListener true
             // Dokunma konumu çıktı çerçevesine göre (yüzey çerçeveden büyük olabilir)
             val fr = com.mhmmtbg.x5reframe.ui.FrameGeometry.frameRect(v.width.toFloat(), v.height.toFloat(),
                 c.state.aspect.let { it.w.toFloat() / it.h }, c.canvasMode)
@@ -1825,7 +1848,28 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
 
     private fun captureThumb() {
         val p = project ?: return
-        player?.captureThumbnail(384, 216) { bmp -> runCatching { store.saveThumbnail(p.id, bmp) } }
+        if (store.readOnly) return
+        player?.captureThumbnail(640, 360) { bmp -> runCatching { store.saveThumbnail(p.id, bmp) } }
+    }
+
+    /** Medya ve klavye tuşları (arayüzün kullanmadıkları): oynat, sar, geri al, yinele. */
+    override fun onKeyDown(keyCode: Int, event: android.view.KeyEvent): Boolean {
+        val c = controller ?: return super.onKeyDown(keyCode, event)
+        val p = player ?: return super.onKeyDown(keyCode, event)
+        val a = actions(c)
+        fun jump(sec: Int) { a.seek((c.positionUs + sec * 1_000_000L).coerceIn(0, c.clip.durationUs)) }
+        when (keyCode) {
+            android.view.KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, android.view.KeyEvent.KEYCODE_SPACE, android.view.KeyEvent.KEYCODE_HEADSETHOOK ->
+                if (event.repeatCount == 0) a.playPause()
+            android.view.KeyEvent.KEYCODE_MEDIA_PLAY -> if (!p.playing) a.playPause()
+            android.view.KeyEvent.KEYCODE_MEDIA_PAUSE, android.view.KeyEvent.KEYCODE_MEDIA_STOP -> if (p.playing) a.playPause()
+            android.view.KeyEvent.KEYCODE_MEDIA_FAST_FORWARD -> jump(5)
+            android.view.KeyEvent.KEYCODE_MEDIA_REWIND -> jump(-5)
+            android.view.KeyEvent.KEYCODE_Z -> { if (!event.isCtrlPressed || viewer) return super.onKeyDown(keyCode, event); if (event.isShiftPressed) c.redo() else c.undo() }
+            android.view.KeyEvent.KEYCODE_Y -> { if (!event.isCtrlPressed || viewer) return super.onKeyDown(keyCode, event); c.redo() }
+            else -> return super.onKeyDown(keyCode, event)
+        }
+        return true
     }
 
     override fun onResume() {
@@ -1861,6 +1905,12 @@ class EditorActivity : AppCompatActivity(), Player.Listener {
     }
 
     companion object {
+        /** Bitmiş videoyu uygulama içi oynatıcıda aç. */
+        fun play(context: android.content.Context, uri: Uri) = context.startActivity(
+            Intent(context, EditorActivity::class.java).setData(uri).putExtra(EXTRA_VIEWER, true).putExtra(EXTRA_PLAY, true)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+
+        const val EXTRA_PLAY = "play"
         const val CANCELLED = "İptal edildi"
         const val EXTRA_PROJECT = "project"
         /** Açılışta açık olacak araç (ör. "COLOR", "SPEED"; ekran görüntüsü testleri için de). */

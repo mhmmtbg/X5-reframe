@@ -14,9 +14,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -34,7 +37,9 @@ enum class ThemeMode(val label: String, val night: Int) {
 
         fun load(context: Context): ThemeMode =
             context.getSharedPreferences("prefs", Context.MODE_PRIVATE).getString(KEY, null)
-                ?.let { n -> values().firstOrNull { it.name == n } } ?: SYSTEM
+                ?.let { n -> values().firstOrNull { it.name == n } }
+                // TV'de varsayılan koyu: karanlık odada açık tema göz alır
+                ?: if (com.mhmmtbg.x5reframe.ui.Device.isTv(context)) DARK else SYSTEM
 
         /** Seçimi kaydet ve uygula (açık etkinlikler yeni temayla yeniden oluşturulur). */
         fun set(context: Context, mode: ThemeMode) {
@@ -99,7 +104,8 @@ private val typography = Typography(
     labelLarge = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
     labelMedium = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
     bodyMedium = TextStyle(fontSize = 14.sp),
-    bodySmall = TextStyle(fontSize = 12.sp),
+    bodySmall = TextStyle(fontSize = 12.sp, lineHeight = 16.sp),
+    labelSmall = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
 )
 
 @Composable
@@ -110,7 +116,14 @@ fun X5Theme(content: @Composable () -> Unit) {
     ThemedSystemBars()
     MaterialTheme(colorScheme = scheme(dark), typography = typography) {
         // Renk verilmemiş metinler zemine göre okunur renkte olsun
-        CompositionLocalProvider(LocalContentColor provides Palette.Text, content = content)
+        val ctx = LocalContext.current
+        val device = remember(LocalConfiguration.current) { com.mhmmtbg.x5reframe.ui.Device.of(ctx) }
+        CompositionLocalProvider(
+            LocalContentColor provides Palette.Text,
+            com.mhmmtbg.x5reframe.ui.kit.LocalDevice provides device,
+            androidx.compose.foundation.LocalIndication provides com.mhmmtbg.x5reframe.ui.kit.FlatIndication(Palette.Text),
+            content = content,
+        )
     }
 }
 

@@ -49,7 +49,7 @@ object CameraDownloads {
 
     /** İndirilecek klasör: albüm için seçilen klasör (yazma izni gerekir). */
     fun target(context: Context): DocumentFile? =
-        com.mhmmtbg.x5reframe.project.LrvFinder.savedFolder(context)?.let { DocumentFile.fromTreeUri(context, it) }?.takeIf { it.canWrite() }
+        com.mhmmtbg.x5reframe.project.LrvFinder.savedFolder(context)?.let { com.mhmmtbg.x5reframe.pick.Docs.tree(context, it) }?.takeIf { it.canWrite() }
 
     /** Dosya klasörde tam olarak var mı (boyutu aynı). */
     fun exists(dir: DocumentFile?, f: CamFile): Boolean =

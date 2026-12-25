@@ -6,7 +6,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -38,11 +38,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mhmmtbg.x5reframe.album.Album
 import com.mhmmtbg.x5reframe.album.AlbumItem
+import com.mhmmtbg.x5reframe.ui.kit.IconButton
+import com.mhmmtbg.x5reframe.ui.kit.IconLabelButton
+import com.mhmmtbg.x5reframe.ui.kit.initialFocus
 import com.mhmmtbg.x5reframe.ui.theme.Palette
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -54,7 +58,7 @@ import java.util.Locale
 enum class AlbumSource(val label: String) { CAMERA("Kamera"), EXPORTS("Dışa aktarılanlar") }
 
 /**
- * Tarihe göre gruplanmış 3 sütunlu ızgara. Uzun basınca çoklu seçim başlar.
+ * Tarihe göre gruplanmış ızgara; sütun sayısı ekrana göre artar. "Seç" düğmesi ya da uzun basma ile çoklu seçim başlar.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -68,7 +72,7 @@ fun AlbumGrid(
 ) {
     val groups = items.groupBy { dayKey(it.takenAt) }
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Adaptive(if (LocalConfiguration.current.screenWidthDp >= 600) 150.dp else 112.dp),
         contentPadding = PaddingValues(start = 2.dp, end = 2.dp, bottom = 96.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
@@ -119,39 +123,15 @@ private fun Tile(item: AlbumItem, selected: Boolean, selecting: Boolean, modifie
     }
 }
 
-/** Kaynak seçici: iki parçalı düz anahtar. */
-@Composable
-fun SourceSwitch(current: AlbumSource, onChange: (AlbumSource) -> Unit) {
-    Row(Modifier.padding(horizontal = 14.dp, vertical = 6.dp).background(Palette.Surface, RoundedCornerShape(10.dp)).padding(3.dp)) {
-        AlbumSource.values().forEach { s ->
-            val on = s == current
-            Text(
-                s.label, color = if (on) Palette.OnAccent else Palette.Muted, style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.clip(RoundedCornerShape(8.dp)).background(if (on) Palette.Accent else Palette.Surface)
-                    .clickable { onChange(s) }.padding(horizontal = 14.dp, vertical = 7.dp),
-            )
-        }
-    }
-}
-
 /** Seçim çubuğu: seçilenlerle düzenleyiciye geç. */
 @Composable
 fun SelectionBar(count: Int, onCancel: () -> Unit, onEdit: () -> Unit, onAuto: () -> Unit) {
-    Row(Modifier.fillMaxWidth().background(Palette.Surface).padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onCancel), contentAlignment = Alignment.Center) {
-            Icon(Glyphs.Close, "Vazgeç", Modifier.size(22.dp), tint = Palette.Text)
-        }
-        Text("$count seçildi", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f).padding(start = 4.dp))
-        Text(
-            "Oto Düzenle", color = Palette.Text, style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.padding(end = 8.dp).clip(RoundedCornerShape(10.dp)).background(Palette.SurfaceHigh)
-                .clickable(enabled = count > 0, onClick = onAuto).padding(horizontal = 14.dp, vertical = 10.dp),
-        )
-        Text(
-            if (count > 1) "Birleştir" else "Düzenle", color = if (count > 0) Palette.OnAccent else Palette.Disabled, style = MaterialTheme.typography.labelLarge,
-            modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(if (count > 0) Palette.Accent else Palette.SurfaceHigh)
-                .clickable(enabled = count > 0, onClick = onEdit).padding(horizontal = 16.dp, vertical = 10.dp),
-        )
+    Row(Modifier.fillMaxWidth().background(Palette.Surface).padding(horizontal = 8.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        IconButton(onCancel) { Icon(Glyphs.Close, "Vazgeç", Modifier.size(22.dp), tint = Palette.Text) }
+        Text(if (count == 0) "Çekim seç" else "$count seçildi", style = MaterialTheme.typography.titleSmall, maxLines = 1, modifier = Modifier.weight(1f))
+        IconLabelButton(Glyphs.Sparkle, "Oto", enabled = count > 0, onClick = onAuto)
+        IconLabelButton(Glyphs.Tune, if (count > 1) "Birleştir" else "Düzenle", primary = true, enabled = count > 0, onClick = onEdit)
     }
 }
 
@@ -160,11 +140,10 @@ fun AlbumEmpty(title: String, body: String, action: String?, onAction: () -> Uni
     Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(title, style = MaterialTheme.typography.titleMedium)
         Spacer(Modifier.height(8.dp))
-        Text(body, color = Palette.Muted, style = MaterialTheme.typography.bodyMedium, maxLines = 6, overflow = TextOverflow.Ellipsis)
+        Text(body, color = Palette.Muted, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 460.dp))
         if (action != null) {
-            Spacer(Modifier.height(16.dp))
-            Text(action, color = Palette.OnAccent, style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier.clip(RoundedCornerShape(10.dp)).background(Palette.Accent).clickable(onClick = onAction).padding(horizontal = 18.dp, vertical = 10.dp))
+            Spacer(Modifier.height(18.dp))
+            IconLabelButton(Glyphs.Folder, action, Modifier.initialFocus(), primary = true, onClick = onAction)
         }
     }
 }

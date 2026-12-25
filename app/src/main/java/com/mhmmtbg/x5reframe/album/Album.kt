@@ -36,7 +36,7 @@ object Album {
 
     /** Seçilen klasörü ve iki seviye alt klasörünü (DCIM/Camera01) tara. */
     fun scanCamera(context: Context, tree: Uri): List<AlbumItem> {
-        val root = DocumentFile.fromTreeUri(context, tree) ?: return emptyList()
+        val root = com.mhmmtbg.x5reframe.pick.Docs.tree(context, tree) ?: return emptyList()
         val dirs = ArrayList<DocumentFile>()
         fun walk(d: DocumentFile, depth: Int) {
             dirs += d
@@ -81,7 +81,7 @@ object Album {
         return out
     }
 
-    private val mem = object : LruCache<String, Bitmap>(24 * 1024 * 1024) {
+    private val mem = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 10).coerceIn(12L shl 20, 32L shl 20).toInt()) {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }
     private val durations = HashMap<String, Long>()

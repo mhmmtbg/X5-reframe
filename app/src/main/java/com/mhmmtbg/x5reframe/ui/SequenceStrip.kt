@@ -8,15 +8,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,13 +24,15 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.size
 import com.mhmmtbg.x5reframe.project.Segment
 import com.mhmmtbg.x5reframe.project.Transition
+import com.mhmmtbg.x5reframe.ui.kit.DropdownMenuItem
+import com.mhmmtbg.x5reframe.ui.kit.Radius
 import com.mhmmtbg.x5reframe.ui.theme.Palette
 
 /** Projenin parçaları ve parça işlemleri. */
@@ -60,12 +59,12 @@ class SequenceUi(
     val updateAudio: (com.mhmmtbg.x5reframe.project.ProjectAudio) -> Unit = {},
 )
 
-/** Parça şeridi: dokun = seç, uzun bas = işlemler menüsü. */
+/** Parça şeridi: dokun = seç; seçili parçaya yeniden dokunmak ya da uzun basmak işlemler menüsünü açar. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun SequenceStrip(seq: SequenceUi) {
+fun SequenceStrip(seq: SequenceUi, modifier: Modifier = Modifier) {
     LazyRow(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier.padding(vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -77,9 +76,9 @@ fun SequenceStrip(seq: SequenceUi) {
               Box {
                 Column(
                     Modifier.width(92.dp).height(44.dp)
-                        .background(if (selected) Palette.SurfaceHigh else Palette.Surface, RoundedCornerShape(8.dp))
-                        .border(if (selected) 2.dp else 1.dp, if (selected) Palette.Accent else Palette.Outline, RoundedCornerShape(8.dp))
-                        .combinedClickable(onClick = { seq.select(i) }, onLongClick = { menu = true })
+                        .clip(Radius.small).background(if (selected) Palette.SurfaceHigh else Palette.Surface)
+                        .border(if (selected) 2.dp else 1.dp, if (selected) Palette.Accent else Palette.Outline, Radius.small)
+                        .combinedClickable(onClick = { if (selected) menu = true else seq.select(i) }, onLongClick = { menu = true })
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text("${i + 1} · ${"%.1f".format(seg.outputDurationUs / 1e6)} sn", style = MaterialTheme.typography.labelMedium,
@@ -94,7 +93,7 @@ fun SequenceStrip(seq: SequenceUi) {
                     Text(tags.joinToString(" · ").ifEmpty { seg.clipName.substringAfterLast('_').substringBefore('.') },
                         style = MaterialTheme.typography.bodySmall, color = Palette.Muted, maxLines = 1)
                 }
-                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, modifier = Modifier.background(Palette.SurfaceHigh)) {
                     DropdownMenuItem(text = { Text("Oynatma çizgisinden böl") }, onClick = { menu = false; seq.split(i) })
                     DropdownMenuItem(text = { Text("Çoğalt") }, onClick = { menu = false; seq.duplicate(i) })
                     if (i > 0) DropdownMenuItem(text = { Text("◀ Sola taşı") }, onClick = { menu = false; seq.move(i, -1) })
@@ -115,8 +114,8 @@ fun SequenceStrip(seq: SequenceUi) {
                 var picker by remember { mutableStateOf(false) }
                 val on = seg.transitionOut != Transition.CUT
                 Box(
-                    Modifier.padding(start = 6.dp).size(28.dp, 28.dp)
-                        .background(if (on) Palette.Accent else Palette.SurfaceHigh, RoundedCornerShape(6.dp))
+                    Modifier.padding(start = 6.dp).size(30.dp).clip(Radius.small)
+                        .background(if (on) Palette.Accent else Palette.SurfaceHigh)
                         .combinedClickable(onClick = { picker = true })
                         .semantics { contentDescription = "Geçiş: ${seg.transitionOut.label}. Değiştirmek için dokun." },
                     contentAlignment = Alignment.Center,
@@ -127,8 +126,7 @@ fun SequenceStrip(seq: SequenceUi) {
         }
         item {
             Box(
-                Modifier.width(56.dp).height(44.dp).border(1.dp, Palette.Outline, RoundedCornerShape(8.dp))
-                    .background(Color.Transparent).combinedClickable(onClick = seq.add),
+                Modifier.width(60.dp).height(44.dp).clip(Radius.small).border(1.dp, Palette.Outline, Radius.small).combinedClickable(onClick = seq.add),
                 contentAlignment = Alignment.Center,
             ) { Text("+ Klip", style = MaterialTheme.typography.labelMedium, color = Palette.AccentText) }
         }

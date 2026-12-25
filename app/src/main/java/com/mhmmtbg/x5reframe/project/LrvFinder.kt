@@ -16,7 +16,7 @@ object LrvFinder {
     fun findInTree(context: Context, tree: Uri?, insvName: String): Uri? {
         if (tree == null || !insvName.endsWith(".insv", true)) return null
         val target = lrvName(insvName)
-        val root = runCatching { DocumentFile.fromTreeUri(context, tree) }.getOrNull() ?: return null
+        val root = com.mhmmtbg.x5reframe.pick.Docs.tree(context, tree) ?: return null
         fun search(d: DocumentFile, depth: Int): DocumentFile? {
             val files = runCatching { d.listFiles() }.getOrDefault(emptyArray())
             files.firstOrNull { it.isFile && it.name.equals(target, ignoreCase = true) }?.let { return it }
