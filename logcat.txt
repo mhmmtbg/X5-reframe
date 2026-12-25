@@ -1,0 +1,11 @@
+--------- beginning of main
+12-25 21:30:49.915  3481  3503 I TestRunner: run started: 4 tests
+12-25 21:30:49.915  3481  3503 I TestRunner: started: launcherEntry(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:30:49.952  3481  3503 I TestRunner: finished: launcherEntry(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:30:49.953  3481  3503 I TestRunner: started: editorWithRemote(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:14.783  3481  3503 I TestRunner: finished: editorWithRemote(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:14.784  3481  3503 I TestRunner: started: screens(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:29.489  3481  3503 I TestRunner: finished: screens(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:29.493  3481  3503 I TestRunner: started: fileBrowser(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:36.529  3481  3503 I TestRunner: finished: fileBrowser(com.mhmmtbg.x5reframe.TvTest)
+12-25 21:31:36.534  3481  3503 I TestRunner: run finished: 4 tests, 0 failed, 0 ignored
