@@ -13,8 +13,8 @@ enum class Device(val noun: String, val to: String, val at: String, val possessi
     TV("TV", "TV'ye", "TV'de", "TV'nin");
 
     /** Cümle başı için büyük harfli biçimler. */
-    val To get() = to.replaceFirstChar { it.uppercase() }
-    val At get() = at.replaceFirstChar { it.uppercase() }
+    val toCap get() = to.replaceFirstChar { it.uppercase() }
+    val atCap get() = at.replaceFirstChar { it.uppercase() }
 
     companion object {
         /** Testler TV düzenini telefon emülatöründe de açabilsin diye zorlanabilir. */

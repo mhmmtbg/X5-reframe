@@ -218,7 +218,7 @@ fun ViewerScreen(
                                 val d = LocalDevice.current
                                 Text("Kameradan önizleme · ${d.to} indirilmedi", color = Color(0xCCFFFFFF), style = MaterialTheme.typography.labelMedium,
                                     modifier = if (wide) Modifier else Modifier.weight(1.2f))
-                                a.download?.let { ActionPill("${d.To} aktar", Glyphs.Save, each, primary = true, onClick = it) }
+                                a.download?.let { ActionPill("${d.toCap} aktar", Glyphs.Save, each, primary = true, onClick = it) }
                             }
                             else -> {
                                 ActionPill("Oto Düzenle", Glyphs.Sparkle, each) { a.autoEdit() }

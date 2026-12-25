@@ -179,7 +179,7 @@ class FileBrowserActivity : AppCompatActivity() {
         val where = LocalDevice.current
         Column(Modifier.widthIn(max = 560.dp).padding(top = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text("Dosyalara erişim gerekiyor", style = MaterialTheme.typography.titleLarge)
-            Text("${where.At} ve takılı USB bellekteki videoları göstermek için izin ver. 360° .insv kliplerini görmek \"Tüm dosyalara erişim\" ister; " +
+            Text("${where.atCap} ve takılı USB bellekteki videoları göstermek için izin ver. 360° .insv kliplerini görmek \"Tüm dosyalara erişim\" ister; " +
                 "yalnızca normal video ve fotoğraflar için medya izni yeterli.", color = Palette.Muted, style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 IconLabelButton(Glyphs.Folder, "Tüm dosyalara izin ver", Modifier.initialFocus(), primary = true) { requestFull() }

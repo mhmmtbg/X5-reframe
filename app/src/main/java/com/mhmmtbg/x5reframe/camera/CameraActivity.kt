@@ -312,7 +312,7 @@ class CameraActivity : AppCompatActivity() {
                                     val counts = listOf(all.size, all.count { it.isVideo }, all.count { it.isPhoto })
                                     SegmentedTabs(listOf(0, 1, 2), kindTab, { listOf("Tümü", "Video", "Fotoğraf")[it] + " ${counts[it]}" },
                                         Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) { kindTab = it }
-                                    Text("Açınca indirmeden önizlenir. ${LocalDevice.current.To} aktarmak için Seç'i kullan ya da uzun bas.", color = Palette.Muted,
+                                    Text("Açınca indirmeden önizlenir. ${LocalDevice.current.toCap} aktarmak için Seç'i kullan ya da uzun bas.", color = Palette.Muted,
                                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(start = 14.dp, end = 14.dp, bottom = 8.dp))
                                 }
                             }
@@ -364,7 +364,7 @@ class CameraActivity : AppCompatActivity() {
                     horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("${"%.1f".format(bytes / 1e9)} GB", color = Palette.Muted, style = MaterialTheme.typography.labelMedium, modifier = Modifier.weight(1f))
                     TextButton({ confirmDelete = chosen }) { Text("Kameradan sil", color = Palette.Error) }
-                    IconLabelButton(Glyphs.Save, "${LocalDevice.current.To} aktar", primary = true) { startDownload(chosen) }
+                    IconLabelButton(Glyphs.Save, "${LocalDevice.current.toCap} aktar", primary = true) { startDownload(chosen) }
                 }
             }
         }
@@ -459,7 +459,7 @@ class CameraActivity : AppCompatActivity() {
                 dl?.status == CameraDownloads.Status.RUNNING -> "%${if (f.size > 0) (dl.bytes * 100 / f.size) else 0}"
                 dl?.status == CameraDownloads.Status.WAITING -> "Sırada"
                 dl?.status == CameraDownloads.Status.FAILED -> "Hata"
-                have -> LocalDevice.current.At
+                have -> LocalDevice.current.atCap
                 else -> null
             }
             badge?.let {
