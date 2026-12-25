@@ -273,9 +273,9 @@ class MainActivity : AppCompatActivity() {
         var tipHidden by remember { mutableStateOf(prefs.getInt("tip_hidden_day", -1) == dayIndex()) }
         val last = projects.firstOrNull { it.id == prefs.getString("last_project", null) } ?: projects.firstOrNull()
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val wide = maxWidth >= 640.dp
+            val wide = maxWidth >= 520.dp
             LazyVerticalGrid(
-                GridCells.Adaptive(if (wide) 210.dp else 150.dp), Modifier.fillMaxSize(),
+                GridCells.Adaptive(if (maxWidth >= 640.dp) 210.dp else 150.dp), Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp), verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -360,7 +360,7 @@ class MainActivity : AppCompatActivity() {
     private fun summary(p: Project): String {
         val n360 = p.segments.count { it.clipName.endsWith(".insv", true) }
         val kind = when (n360) { p.segments.size -> "360°"; 0 -> "Video"; else -> "360° + video" }
-        return "$kind · ${DateUtils.getRelativeTimeSpanString(p.updatedAt)}"
+        return "$kind · ${com.mhmmtbg.x5reframe.ui.timeAgo(p.updatedAt)}"
     }
 
     @Composable

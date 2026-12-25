@@ -79,7 +79,8 @@ fun SequenceStrip(seq: SequenceUi, modifier: Modifier = Modifier) {
                         .clip(Radius.small).background(if (selected) Palette.SurfaceHigh else Palette.Surface)
                         .border(if (selected) 2.dp else 1.dp, if (selected) Palette.Accent else Palette.Outline, Radius.small)
                         .combinedClickable(onClick = { if (selected) menu = true else seq.select(i) }, onLongClick = { menu = true })
-                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                        .padding(horizontal = 8.dp),
+                    verticalArrangement = Arrangement.Center,
                 ) {
                     Text("${i + 1} · ${"%.1f".format(seg.outputDurationUs / 1e6)} sn", style = MaterialTheme.typography.labelMedium,
                         color = if (selected) Palette.Text else Palette.Muted)

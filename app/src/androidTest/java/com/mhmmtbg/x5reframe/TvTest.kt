@@ -35,11 +35,13 @@ class TvTest {
     @Before fun setUp() {
         sh("appops set ${ctx.packageName} MANAGE_EXTERNAL_STORAGE allow")
         if (!realTv) { sh("wm size 1920x1080"); sh("wm density 320"); Thread.sleep(1500) }
+        inst.setInTouchMode(false) // TV'de dokunma yok: odak açılışta verilir
         inst.runOnMainSync { Device.forced = Device.TV; com.mhmmtbg.x5reframe.ui.theme.ThemeMode.set(ctx, com.mhmmtbg.x5reframe.ui.theme.ThemeMode.DARK) }
     }
 
     @After fun tearDown() {
         Device.forced = null
+        inst.setInTouchMode(true)
         if (!realTv) { sh("wm size reset"); sh("wm density reset") }
         inst.runOnMainSync { com.mhmmtbg.x5reframe.ui.theme.ThemeMode.set(ctx, com.mhmmtbg.x5reframe.ui.theme.ThemeMode.SYSTEM) }
     }

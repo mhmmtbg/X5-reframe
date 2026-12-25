@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.storage.StorageManager
 import android.provider.Settings
-import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
@@ -214,7 +213,7 @@ class FileBrowserActivity : AppCompatActivity() {
     private fun Folder(d: File) {
         val files by produceState<List<File>?>(null, d.path) {
             value = withContext(Dispatchers.IO) {
-                d.listFiles().orEmpty().filter { f -> !f.name.startsWith(".") && (f.isDirectory || f.extension.lowercase() in kind.exts) }
+                d.listFiles().orEmpty().filter { f -> !f.name.startsWith(".") && !(f.isDirectory && f.name in HIDDEN) && (f.isDirectory || f.extension.lowercase() in kind.exts) }
                     .sortedWith(compareByDescending<File> { it.isDirectory }.thenBy { if (it.isDirectory) it.name.lowercase() else "" }.thenByDescending { it.lastModified() })
             }
         }
@@ -268,7 +267,7 @@ class FileBrowserActivity : AppCompatActivity() {
             }
             Column(Modifier.padding(horizontal = 12.dp, vertical = 9.dp)) {
                 Text(f.name, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(if (f.isDirectory) "Klasör" else Formatter.formatShortFileSize(this@FileBrowserActivity, f.length()) + " · " + DateUtils.getRelativeTimeSpanString(f.lastModified()),
+                Text(if (f.isDirectory) "Klasör" else Formatter.formatShortFileSize(this@FileBrowserActivity, f.length()) + " · " + com.mhmmtbg.x5reframe.ui.timeAgo(f.lastModified()),
                     color = Palette.Muted, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
@@ -278,6 +277,8 @@ class FileBrowserActivity : AppCompatActivity() {
         const val EXTRA_KIND = "kind"
         const val EXTRA_MULTI = "multi"
         const val RESULT_URIS = "uris"
+        /** Medya bulunmayan sistem klasörleri. */
+        private val HIDDEN = setOf("Android", "Alarms", "Notifications", "Ringtones", "Podcasts", "Audiobooks", "LOST.DIR", "System Volume Information")
         private const val KEY_LAST = "browser_last"
     }
 }

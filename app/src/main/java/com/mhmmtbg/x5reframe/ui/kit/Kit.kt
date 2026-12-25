@@ -129,8 +129,13 @@ class FlatIndication(private val color: Color) : Indication {
             if (focused.value) {
                 drawRect(color.copy(alpha = 0.10f))
                 val sw = 3.dp.toPx()
-                // Alçak öğeler (düğme, etiket) hap biçiminde; kartlar 14 dp köşeli
-                val r = if (size.height <= 52.dp.toPx()) (size.height - sw) / 2 else 14.dp.toPx()
+                // Kare ve küçük = yuvarlak simge düğmesi; diğerleri düğme (12 dp) ya da kart (16 dp) köşesine uyar
+                val small = size.height <= 58.dp.toPx()
+                val r = when {
+                    small && kotlin.math.abs(size.width - size.height) < 2f -> (size.height - sw) / 2
+                    small -> 11.dp.toPx()
+                    else -> 14.5.dp.toPx()
+                }
                 drawRoundRect(color, Offset(sw / 2, sw / 2), Size(size.width - sw, size.height - sw), CornerRadius(r), style = Stroke(sw))
             }
         }
@@ -241,9 +246,10 @@ fun <T> SegmentedTabs(options: List<T>, selected: T, label: (T) -> String, modif
             Box(
                 (if (fill) Modifier.weight(1f) else Modifier).heightIn(min = 36.dp).clip(RoundedCornerShape(10.dp))
                     .background(if (on) Palette.Text else Color.Transparent)
-                    .semantics { this.selected = on; role = Role.Tab }.clickable { onSelect(o) }.padding(horizontal = 14.dp),
+                    .semantics { this.selected = on; role = Role.Tab }.clickable { onSelect(o) }.padding(horizontal = if (fill) 2.dp else 14.dp),
                 contentAlignment = Alignment.Center,
-            ) { Text(label(o), color = if (on) Palette.Background else Palette.Muted, style = MaterialTheme.typography.labelLarge, maxLines = 1) }
+            ) { Text(label(o), color = if (on) Palette.Background else Palette.Muted, style = if (fill && options.size > 4) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                maxLines = if (fill) 2 else 1, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         }
     }
 }
@@ -360,7 +366,7 @@ fun AppScaffold(items: List<NavItem>, selected: Int, onSelect: (Int) -> Unit, co
             Modifier.fillMaxHeight().systemBarsPadding().padding(horizontal = 8.dp, vertical = 12.dp).focusGroup(),
             verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically),
         ) {
-            items.forEachIndexed { i, it -> NavCell(it, i == selected, Modifier.size(84.dp, 64.dp)) { onSelect(i) } }
+            items.forEachIndexed { i, it -> NavCell(it, i == selected, Modifier.initialFocus(enabled = i == selected && i == items.lastIndex).size(84.dp, 64.dp)) { onSelect(i) } }
         }
         Box(Modifier.weight(1f).fillMaxHeight()) { content() }
     } else Column(Modifier.fillMaxSize().background(Palette.Background)) {

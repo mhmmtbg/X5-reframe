@@ -38,6 +38,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import kotlin.math.roundToInt
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.semantics
@@ -211,7 +212,7 @@ fun EditorScreen(
     }
     val timeline: @Composable () -> Unit = {
         // Ortası sabit, kayan zaman çizelgesi
-        TimelinePad({ c.positionUs }, c.clip.durationUs, actions.seek, actions.playPause) { AndroidView(
+        TimelinePad({ c.positionUs }, c.clip.durationUs, actions.seek, actions.playPause, Modifier.clipToBounds()) { AndroidView(
             factory = timelineFactory,
             modifier = Modifier.fillMaxWidth(),
             update = { t ->
@@ -301,7 +302,7 @@ fun EditorScreen(
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     TimeLabel(c, Modifier.width(78.dp))
-                    PlayControls(c, actions)
+                    PlayControls(c, actions, keyNav = true)
                     if (!fullscreen) {
                         SequenceStrip(seq, Modifier.weight(1f))
                         QuickBar(c, seq, compact = !roomy, modifier = Modifier) { tool = it }
@@ -319,7 +320,7 @@ fun EditorScreen(
                 preview(Modifier.weight(1f))
                 Row(Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     TimeLabel(c, Modifier.weight(1f).padding(start = 8.dp))
-                    PlayControls(c, actions)
+                    PlayControls(c, actions, keyNav = false)
                     Row(Modifier.weight(1f), horizontalArrangement = Arrangement.End) { PreviewButtons(c, actions, fullscreen) { fullscreen = !fullscreen } }
                 }
                 if (!fullscreen) {
@@ -417,8 +418,8 @@ private fun TimeLabel(c: EditorController, modifier: Modifier) {
 
 /** Oynat, kare kare ve (anahtar kare varsa) anahtar kareler arası gezinme. */
 @Composable
-private fun PlayControls(c: EditorController, a: EditorActions) {
-    val keys = c.activeKeyframes.isNotEmpty()
+private fun PlayControls(c: EditorController, a: EditorActions, keyNav: Boolean) {
+    val keys = keyNav && c.activeKeyframes.isNotEmpty()
     Row(verticalAlignment = Alignment.CenterVertically) {
         if (keys) IconButton(onClick = { c.previousKeyframeTime()?.let(a.seek) }) {
             Icon(Glyphs.PrevKey, "Önceki anahtar kare", tint = if (c.previousKeyframeTime() != null) Palette.Text else Palette.Disabled)
@@ -858,16 +859,16 @@ private fun LabeledRow(label: String, content: @Composable RowScope.() -> Unit) 
 private fun ActionButton(text: String, modifier: Modifier = Modifier, primary: Boolean = false, enabled: Boolean = true, onClick: () -> Unit) {
     if (primary) {
         Button(
-            onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 44.dp), elevation = null,
+            onClick = onClick, enabled = enabled, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 8.dp), modifier = modifier.heightIn(min = 44.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Palette.SurfaceHigh, contentColor = Palette.AccentText,
                 disabledContainerColor = Palette.SurfaceHigh, disabledContentColor = Palette.Disabled),
-        ) { Text(text, maxLines = 1) }
+        ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     } else {
         OutlinedButton(
-            onClick = onClick, enabled = enabled, modifier = modifier.heightIn(min = 44.dp),
+            onClick = onClick, enabled = enabled, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 6.dp, vertical = 8.dp), modifier = modifier.heightIn(min = 44.dp),
             border = androidx.compose.foundation.BorderStroke(1.dp, if (enabled) Palette.Outline else Palette.SurfaceHigh),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Palette.Text, disabledContentColor = Palette.Disabled),
-        ) { Text(text, maxLines = 1) }
+        ) { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) }
     }
 }
 

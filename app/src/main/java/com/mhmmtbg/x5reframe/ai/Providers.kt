@@ -16,7 +16,7 @@ import javax.crypto.spec.GCMParameterSpec
 
 /** Desteklenen yapay zekâ sağlayıcıları. Model adları düzenlenebilir; listeler öneridir. */
 enum class AiProvider(val label: String, val defaultModel: String, val models: List<String>, val keyUrl: String) {
-    CLAUDE("Claude", "claude-sonnet-5-5", listOf("claude-sonnet-5-5", "claude-opus-5-5", "claude-haiku-5-5"), "https://console.anthropic.com/settings/keys"),
+    CLAUDE("Claude", "claude-sonnet-5-6", listOf("claude-sonnet-5-6", "claude-opus-5-6", "claude-haiku-5-5"), "https://console.anthropic.com/settings/keys"),
     GEMINI("Gemini", "gemini-3.8-flash", listOf("gemini-3.8-flash", "gemini-4-argon", "gemini-3.5-flash-lite"), "https://aistudio.google.com/apikey"),
     CHATGPT("ChatGPT", "gpt-6.1-terra", listOf("gpt-6.1-terra", "gpt-6.1-sol", "gpt-6-astra", "gpt-6-luna"), "https://platform.openai.com/api-keys"),
 }

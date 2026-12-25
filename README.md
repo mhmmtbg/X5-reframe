@@ -1,15 +1,18 @@
 # X5 Reframe
 
-Insta360 X5 ile çekilmiş 360° videoları telefonda kadrajlayıp hızlıca düz (ya da 360°) video olarak dışa aktaran kişisel Android uygulaması. Tamamen cihazda ve internetsiz çalışır.
+Insta360 X5 ile çekilmiş 360° videoları ve normal videoları telefon, tablet ve Android TV'de kadrajlayıp hızlıca düz (ya da 360°) video olarak dışa aktaran kişisel Android uygulaması. Tamamen cihazda ve internetsiz çalışır.
 
 ## Neden hızlı
 Resmi uygulama önce tam 360° görüntüyü üretip sonra kadrajlar. X5 Reframe iki fisheye izini GPU'da (OpenGL ES 3) **doğrudan** çıktı kadrajına çevirir ve telefonun donanım kodlayıcısıyla (MediaCodec) yazar. Ses değişmediği sürece yeniden kodlanmadan kopyalanır.
 
 ## Arayüz
-Alt gezinme: **Albüm · Projeler · Ayarlar**.
-- **Albüm:** kamera klasöründeki çekimler tarihe göre 3 sütunlu ızgarada (360° rozeti, süre); Kamera / Dışa aktarılanlar; uzun basıp çoklu seçim → Birleştir ya da Oto Düzenle
-- **Oynatıcı:** tam ekran 360°; solda Kes, Anahtar kare, Anlık görüntü, Öne çıkanlar, Favori, Sil (etiketler 3 sn sonra gizlenir); Serbest 360° / İleri / Selfie / Akıllı kadraj; kayıt modu (parmak ya da jiroskop); çift dokunma temiz ekran; Oto Düzenle · Düzenleyici · Kaydet
-- **Düzenleyici:** ortası sabit kayan zaman şeridi (yakınlaştırma, savurma), anahtar kare düğmesi, yatay araç çubuğu: Kes, Görünüm, Derin takip, Anahtar kare, Renk, Çoklu açı, Sabitleme, Ses, Metin, Anlık görüntü, Dikiş
+Tek uygulama, ekrana göre düzen: telefonda alt gezinme ve yatay araç çubuğu; tablet, yatay telefon ve TV'de sol gezinme şeridi, dikey araç şeridi ve yan panel.
+- **Ana sayfa:** kaldığın proje, yeni proje, dosyalar, kamera, proje ızgarası
+- **360° Albüm:** kamera klasörü (SD kart / USB) ve dışa aktarılanlar; "Seç" ya da uzun basma ile çoklu seçim → Birleştir / Oto Düzenle
+- **Oynatıcı:** tam ekran 360°; dışa aktarılan videolar da uygulama içinde oynar
+- **Düzenleyici:** kayan zaman şeridi, parça şeridi, araç panelleri
+- **Android TV:** başlatıcı girişi, her öğede odak halkası, kumandayla kadraj (Tamam: taşı → yakınlaştır/döndür), kanal tuşlarıyla yakınlaştırma, medya tuşları, USB destekli dosya gezgini
+- **Klavye:** Boşluk oynat, Ctrl+Z / Ctrl+Y geri al / yinele, yön tuşları, +/−
 - **360 fotoğraf (.insp):** serbest bakış, Küçük gezegen / Tünel / 360°, oran, filtre, tam çözünürlükte kaydetme
 
 ## Özellikler
@@ -29,7 +32,11 @@ Alt gezinme: **Albüm · Projeler · Ayarlar**.
 - **Projeler:** otomatik kayıt, son projeler, SD kart klasöründen medya listesi, hızlı önizleme için LRV
 
 ## Kurulum
-Her `main` push'unda GitHub Actions APK'yı derler. Son sürüm: `builds` dalındaki `x5-reframe.apk`. APK sabit bir anahtarla imzalanır (`keystore/`), bu yüzden güncellemeler üstüne kurulur.
+Her `main` push'unda GitHub Actions APK'ları derler (`builds` dalı):
+- `x5-reframe.apk`: telefon, tablet ve 64 bit TV'ler (arm64)
+- `x5-reframe-tv.apk`: 32 bit TV ve TV çubukları (armeabi-v7a)
+
+Sonraki sürümler Ayarlar › Güncellemeleri denetle ile kurulur. `dev` dalı ayrı dallara (`builds-dev`, `ci-test-dev`) yayımlanır.
 
 ## Mimari
 | Klasör | İçerik |
@@ -43,6 +50,9 @@ Her `main` push'unda GitHub Actions APK'yı derler. Son sürüm: `builds` dalın
 | `photo/` | .insp 360 fotoğraf, tam çözünürlüklü tek kare çizici |
 | `export/` | Dışa aktarım kuyruğu ve ön plan hizmeti |
 | `project/` | Proje ve parça modeli, JSON kaydı |
+| `pick/` | Dosya seçimi, TV için dosya gezgini |
+| `update/` | Uygulama içi güncelleme |
+| `ui/kit/` | Ortak düğme, kaydırıcı, odak halkası, kumanda alanları |
 | `ui/` | Compose arayüzü, zaman çizelgesi, parça şeridi |
 
 ## Doğrulama
