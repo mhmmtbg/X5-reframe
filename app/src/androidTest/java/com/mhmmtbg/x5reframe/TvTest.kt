@@ -89,7 +89,10 @@ class TvTest {
             assertTrue("Geri tuşu düzenleyiciyi kapattı", sc.state.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
             // Sağ: araç şeridi; Tamam panel açar; Geri paneli kapatır
             key(KEYCODE_DPAD_RIGHT, KEYCODE_DPAD_CENTER, wait = 700); shot("tv_panel")
-            key(KEYCODE_DPAD_DOWN, KEYCODE_DPAD_DOWN); shot("tv_panel2")
+            key(KEYCODE_DPAD_DOWN, KEYCODE_DPAD_DOWN)
+            Thread.sleep(2500); shot("tv_panel2")
+            val ratio = sunRatio()
+            assertTrue("panel açılınca önizleme ezildi (daire oranı $ratio)", ratio in 0.9..1.1)
             key(KEYCODE_BACK)
             assertTrue("Geri tuşu paneli kapatmak yerine çıktı", sc.state.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED))
             // Medya tuşu odaktan bağımsız çalışır
@@ -134,6 +137,19 @@ class TvTest {
             ctx.contentResolver.openInputStream(Uri.parse(uris[0]))!!.use { assertTrue(it.read() >= 0) }
         }
         dst.delete()
+    }
+
+    /** Örnek fotoğraftaki turuncu dairenin ekrandaki en / boy oranı. */
+    private fun sunRatio(): Double {
+        val b = inst.uiAutomation.takeScreenshot().copy(Bitmap.Config.ARGB_8888, false)
+        var x0 = b.width; var x1 = 0; var y0 = b.height; var y1 = 0
+        // Yalnız önizleme bölgesi (çizelgedeki küçük kareler hariç)
+        for (y in 0 until b.height * 6 / 10 step 2) for (x in 0 until b.width / 2 step 2) {
+            val c = b.getPixel(x, y)
+            val r = (c shr 16) and 0xff; val g = (c shr 8) and 0xff; val bl = c and 0xff
+            if (r > 200 && g in 140..210 && bl < 110) { x0 = minOf(x0, x); x1 = maxOf(x1, x); y0 = minOf(y0, y); y1 = maxOf(y1, y) }
+        }
+        return (x1 - x0).toDouble() / (y1 - y0).coerceAtLeast(1)
     }
 
     private fun shot(name: String) {

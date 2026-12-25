@@ -902,7 +902,7 @@ private fun FramePanel(c: EditorController) {
                 )
             }
         }
-        LabeledRow("Hazır") {
+        Row(Modifier.fillMaxWidth()) {
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val W = com.mhmmtbg.x5reframe.model.Projection.WIDE
                 ActionButton("Ön", Modifier.weight(1f)) { c.changeView { it.copy(yaw = 0.0, pitch = 0.0, roll = 0.0) }; c.say("Ön lens yönü") }

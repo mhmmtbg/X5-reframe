@@ -134,6 +134,8 @@ class Player(
         }
     }
 
+    private val settle = Runnable { if (!playing && !released) drawNow() }
+
     fun attachSurface(surface: Surface, width: Int, height: Int) = handler.post {
         if (released) return@post
         val t0 = System.nanoTime()
@@ -143,6 +145,9 @@ class Player(
             val t1 = System.nanoTime()
             winW = width; winH = height
             drawNow()
+            // Boyut değişiminden sonraki ilk kare eski boyutlu tampona düşüp ezik görünebilir: dururken yeniden çiz
+            handler.removeCallbacks(settle)
+            handler.postDelayed(settle, 80); handler.postDelayed(settle, 400)
             val ms = (System.nanoTime() - t0) / 1_000_000
             if (ms > 200) android.util.Log.i("X5Player", "yüzey bağlama $ms ms (oluşturma ${(t1 - t0) / 1_000_000} ms)")
         } catch (t: Throwable) { error(t) }
