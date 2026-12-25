@@ -1,0 +1,12 @@
+commit=3e615393bd09f383de53f72d0a5c06445e9663e0
+result=success
+total 204992
+drwxr-xr-x 3 runner runner     4096 Dec 25 21:55 .
+drwxr-xr-x 3 runner runner     4096 Dec 25 21:55 ..
+-rw-r--r-- 1 runner runner 55291714 Dec 25 21:55 app-arm64-v8a-release.apk
+-rw-r--r-- 1 runner runner 42493384 Dec 25 21:55 app-armeabi-v7a-release.apk
+-rw-r--r-- 1 runner runner 56250220 Dec 25 21:55 app-x86-release.apk
+-rw-r--r-- 1 runner runner 55856193 Dec 25 21:55 app-x86_64-release.apk
+drwxr-xr-x 4 runner runner     4096 Dec 25 21:55 baselineProfiles
+-rw-r--r-- 1 runner runner     1975 Dec 25 21:55 output-metadata.json
+Fri Dec 25 21:55:59 UTC 2026
